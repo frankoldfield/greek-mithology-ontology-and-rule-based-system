@@ -1,0 +1,11 @@
+OBJETIVO Teseo Libera Andromeda
+
+Condiciones:
+Poseidon Enojado Casiopea
+Atenea Favorece Teseo
+Hermes Favorece Teseo
+Hefesto Localiza Grayas
+Hefesto Favorece Teseo
+Teseo Localiza Medusa
+Teseo Localiza Ceto
+Teseo QuiereMatar Medusa

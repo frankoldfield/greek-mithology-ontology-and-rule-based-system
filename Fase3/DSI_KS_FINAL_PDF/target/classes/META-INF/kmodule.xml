@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kmodule xmlns="http://jboss.org/kie/6.0.0/kmodule">
+	<kbase name="Reglas2" packages="rule2">
+        <ksession name="ksession-rules-dsi2"/>
+    </kbase>
+	<kbase name="Sample" packages="com.sample.rules">
+        <ksession name="pruebas"/>
+    </kbase>
+</kmodule>

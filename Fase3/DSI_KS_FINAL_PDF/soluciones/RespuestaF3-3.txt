@@ -1,0 +1,43 @@
+Para derrotar a Medusa, Teseo necesita la capacidad Reflectante
+Para derrotar a Medusa, Teseo necesita la capacidad Vuelo
+Al codiciar Teseo EscudoBronce, Atenea se lo entrega
+Hefesto ha pulido el Escudo de Bronce para Teseo, dandole asi la capacidad Reflectante y convirtiendolo en el Escudo Espejo
+Para conseguir la capacidad Vuelo, Teseo decide que sería buena idea robarle a Ninfas
+Teseo quiere localizar a Ninfas
+Por tener el favor de Atenea, Hermes  y Hefesto, Teseo ha localizado a Grayas
+Poseidon está enojado con Casiopea, por lo que Poseidon ha liberado a Ceto
+Poseidon está enojado con Casiopea, por lo que Ceto ha apresado a Andromeda
+Teseo se va a HogarGrayas porque Teseo quiere robarle a Grayas
+Teseo puede robarle a Grayas
+Teseo ha podido robarle a Grayas, consiguiendo así...
+	DienteGrayas
+	OjoGrayas
+Teseo le da a Grayas OjoGrayas y le es otorgada la ubicacion de Ninfas
+Grayas es consciente de que la manera de conseguir DienteGrayas es robando a Teseo, a no ser que este se lo de...
+Grayas quería robar a Teseo, pero, al no poder, decide que podría matarle
+Teseo se va a HogarNinfas porque Teseo quiere robarle a Ninfas
+Teseo puede robarle a Ninfas
+Teseo ha podido robarle a Ninfas, consiguiendo así...
+	SandaliasAladas
+	ZurronMagico
+Teseo está preparado para el combate con Medusa
+Ninfas es consciente de que la manera de conseguir ZurronMagico es robando a Teseo, a no ser que este se lo de...
+Ninfas quería robar a Teseo, pero, al no poder, decide que podría matarle
+Teseo se va a HogarMedusa porque Teseo quiere matar a Medusa
+Por haber matado a Medusa, Teseo consigue CabezaMedusa
+Una vez Teseo había derrotado a Medusa, vi, a lo lejos, a Andromeda apresada, de quien se enamoró
+Teseo quiere liberar a Andromeda
+Para liberar a Andromeda, Teseo decide matar a Ceto
+Teseo está preparado para el combate con Ceto
+Teseo se va a HogarCeto porque Teseo quiere matar a Ceto
+Al haber matado a Ceto, Teseo consigue su cabeza
+Al matar a Ceto, Teseo ha liberado a Andromeda
+
+ -------------------------
+|Objetivos del escenario 3|
+ -------------------------
+  |
+  |--> Se ha cumplido el objetivo: Teseo Libera Andromeda
+
+	Se han logrado 1 de 1 objetivos!! :)
+

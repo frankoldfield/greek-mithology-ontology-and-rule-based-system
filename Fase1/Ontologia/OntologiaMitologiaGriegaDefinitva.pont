@@ -1,0 +1,490 @@
+; Sun Nov 24 21:47:45 CET 2024
+; 
+;+ (version "3.4.8")
+;+ (build "Build 629")
+
+
+(defclass %3ACLIPS_TOP_LEVEL_SLOT_CLASS "Fake class to save top-level slot information"
+	(is-a USER)
+	(role abstract)
+	(single-slot Porqu%C3%A9
+;+		(comment "Representa la razón que ha provocado la aparición de un determinado deseo.")
+		(type INSTANCE)
+;+		(allowed-classes DE+DESEO)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot Tipo
+;+		(comment "El tipo de criatura es definido por el hábitat natural de dicha criatura, si habita los cielos como los grifos será voladora, si vive en la superficie terrestre como los minotauros será terrestre, y si está en las profundidades marinas será marina.")
+		(type SYMBOL)
+		(allowed-values MARINA TERRESTRE VOLADORA)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Muerto
+;+		(comment "Determina si un ser está o no sin vida.\n\nhttps://dle.rae.es/muerto?m=form")
+		(type SYMBOL)
+		(allowed-values FALSE TRUE)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes %3ATHING)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes %3ATHING)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Nombre
+;+		(comment "Palabra que designa o identifica seres animados o inanimados.\n\nhttps://dle.rae.es/nombre?m=form")
+		(type STRING)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass CAPACIDADES "Representa las habilidades o poderes que pueden tener los seres o los objetos en el contexto mitológico. Se puede entender como un medio para ejecutar algo.\n\nhttps://dle.rae.es/capacidad"
+	(is-a USER)
+	(role concrete)
+	(single-slot Nombre
+;+		(comment "Palabra que designa o identifica seres animados o inanimados.\n\nhttps://dle.rae.es/nombre?m=form")
+		(type STRING)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass OBJETOS "Elementos físicos o mágicos que pueden ser poseídos, utilizados o que tienen propiedades especiales en el mundo mitológico."
+	(is-a USER)
+	(role abstract)
+	(single-slot Nombre
+;+		(comment "Palabra que designa o identifica seres animados o inanimados.\n\nhttps://dle.rae.es/nombre?m=form")
+		(type STRING)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass OBJETOS+MITOL%C3%93GICOS "Objetos únicos o raros que poseen cualidades mágicas o sobrenaturales y están ligados a leyendas, como la espada de un héroe o el escudo de un dios."
+	(is-a OBJETOS)
+	(role concrete))
+
+(defclass OBJETOS+NORMALES "Objetos comunes y corrientes que carecen de propiedades mágicas y se encuentran en el uso cotidiano o como elementos básicos del entorno."
+	(is-a OBJETOS)
+	(role concrete))
+
+(defclass SERES "Entidades vivientes del mundo mitológico que tienen diferentes naturalezas, poderes, y roles en la mitología."
+	(is-a USER)
+	(role abstract)
+	(single-slot Nombre
+;+		(comment "Palabra que designa o identifica seres animados o inanimados.\n\nhttps://dle.rae.es/nombre?m=form")
+		(type STRING)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Muerto
+;+		(comment "Determina si un ser está o no sin vida.\n\nhttps://dle.rae.es/muerto?m=form")
+		(type SYMBOL)
+		(allowed-values FALSE TRUE)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass CRIATURAS "Seres vivos que no son considerados humanos ni divinos. Pueden incluir desde animales hasta monstruos y bestias.\n\nhttps://es.wikipedia.org/wiki/Anexo:Criaturas_de_la_mitolog%C3%ADa_griega"
+	(is-a SERES)
+	(role abstract)
+	(single-slot Tipo
+;+		(comment "El tipo de criatura es definido por el hábitat natural de dicha criatura, si habita los cielos como los grifos será voladora, si vive en la superficie terrestre como los minotauros será terrestre, y si está en las profundidades marinas será marina.")
+		(type SYMBOL)
+		(allowed-values MARINA TERRESTRE VOLADORA)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass CRIATURAS+MITOL%C3%93GICAS "Criaturas con características o habilidades sobrenaturales, como el Minotauro o la Quimera."
+	(is-a CRIATURAS)
+	(role concrete))
+
+(defclass CRIATURAS+NORMALES "Animales y seres sin habilidades especiales, comunes en el entorno natural."
+	(is-a CRIATURAS)
+	(role concrete))
+
+(defclass DIOSES "Entidades divinas con poderes extraordinarios que gobiernan aspectos de la vida y la naturaleza en el mundo mitológico.\n\nhttps://es.wikipedia.org/wiki/Dioses_ol%C3%ADmpicos"
+	(is-a SERES)
+	(role abstract))
+
+(defclass DIOSES+MAYORES "Deidades de gran poder y autoridad en la mitología, usualmente responsables de elementos primordiales como el cielo, el mar o el inframundo. Habitantes del Monte Olimpo."
+	(is-a DIOSES)
+	(role concrete))
+
+(defclass DIOSES+MENORES "Divinidades de menor jerarquía que controlan aspectos específicos de la vida, como las estaciones o ciertos elementos de la naturaleza."
+	(is-a DIOSES)
+	(role concrete))
+
+(defclass DIOSES+TITANES "Los titanes son deidades primordiales, hijos de Urano (el cielo) y Gea (la tierra). Representan fuerzas naturales y cósmicas, y gobernaron durante la era conocida como la Titanomaquia, antes de ser derrocados por los dioses olímpicos liderados por Zeus.\n\nhttps://es.wikipedia.org/wiki/Tit%C3%A1n_(mitolog%C3%ADa)"
+	(is-a DIOSES)
+	(role concrete))
+
+(defclass MORTALES "Seres que, a diferencia de los dioses, están sujetos a la muerte y tienen una existencia finita. De naturaleza humana."
+	(is-a SERES)
+	(role abstract))
+
+(defclass H%C3%89ROES "Mortales con habilidades y valentía excepcionales que realizan hazañas extraordinarias, como Perseo o Hércules.\n\nhttps://es.wikipedia.org/wiki/Edad_heroica_griega"
+	(is-a MORTALES)
+	(role concrete))
+
+(defclass HUMANOS "Personas comunes sin habilidades especiales, representando a la humanidad en general."
+	(is-a MORTALES)
+	(role concrete))
+
+(defclass SEMIDIOSES "Mortales que descienden de un dios y un humano, y que poseen algunas habilidades superiores gracias a su herencia divina.\n\nhttps://es.wikipedia.org/wiki/Semidi%C3%B3s"
+	(is-a MORTALES)
+	(role concrete))
+
+(defclass RELACIONES "Conexión, correspondencia, trato, comunicación de alguien con otra persona.\n\nhttps://dle.rae.es/relaci%C3%B3n?m=form"
+	(is-a USER)
+	(role abstract)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes %3ATHING)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes %3ATHING)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass PERSONALES "Define las conexiones que pueden existir entre dos seres, es decir, qué relación tienen entre los dos, ya sea una relación de parentesco o una relación de odio u amor, entre otras posibilidades."
+	(is-a RELACIONES)
+	(role abstract)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass PADRE "Pariente en línea recta ascendente de un ser.\n\nhttps://dle.rae.es/progenitor"
+	(is-a PERSONALES)
+	(role concrete))
+
+(defclass ENAMORA "Despertar en alguien un sentimiento amoroso.\n\nhttps://dle.rae.es/enamorar?m=form"
+	(is-a PERSONALES)
+	(role concrete))
+
+(defclass ENOJADO "Movimiento del ánimo que suscita ira contra alguien.\n\nhttps://dle.rae.es/enojo#6kRM3jJ"
+	(is-a PERSONALES)
+	(role concrete))
+
+(defclass FAVORECE "Ayudar o amparar a alguien. Acto realizado únicamente por los dioses.\n\nhttps://dle.rae.es/favorecer?m=form"
+	(is-a PERSONALES)
+	(role concrete)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes DIOSES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes MORTALES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass ACCIONES "Efecto que causa un ser sobre otro ser.\n\nhttps://dle.rae.es/acci%C3%B3n"
+	(is-a RELACIONES)
+	(role abstract)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass LOCALIZA "Averiguar el lugar en que se halla alguien o algo, además de ser capaz de alcanzarlo.\n\nhttps://dle.rae.es/localizar?m=form"
+	(is-a ACCIONES)
+	(role concrete))
+
+(defclass MATA "Quitar la vida a un ser vivo.\n\nhttps://dle.rae.es/matar?m=form"
+	(is-a ACCIONES)
+	(role concrete))
+
+(defclass LIBERA "Hacer que alguien quede libre de lo que lo sometía u oprimía.\n\nhttps://dle.rae.es/liberar?m=form"
+	(is-a ACCIONES)
+	(role concrete))
+
+(defclass APRESA "Poner en prisión, encerrar o atar o sujetar con fuerza a alguien o algo, privándolo de libertad de movimiento.\n\nhttps://dle.rae.es/aprisionar#1QUi0aJ"
+	(is-a ACCIONES)
+	(role concrete))
+
+(defclass DE+POSESI%C3%93N "Acto de poseer o tener una cosa corporal con ánimo de conservarla para sí o para otro.\n\nhttps://dle.rae.es/posesi%C3%B3n?m=form"
+	(is-a RELACIONES)
+	(role abstract))
+
+(defclass POSEE "Dicho de un ser: Tener en su poder algo.\n\nhttps://dle.rae.es/poseer?m=form"
+	(is-a DE+POSESI%C3%93N)
+	(role concrete)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes OBJETOS)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass DOMA "Sujetar, amansar y hacer dócil a la criatura a fuerza de ejercicio y enseñanza.\n\nhttps://dle.rae.es/domar?m=form"
+	(is-a DE+POSESI%C3%93N)
+	(role concrete)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes CRIATURAS)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass DOMINA "Tener dominio sobre una capacidad.\n\nhttps://dle.rae.es/dominar?m=form"
+	(is-a DE+POSESI%C3%93N)
+	(role concrete)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES OBJETOS)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes CAPACIDADES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass D%C3%89BIL "Falta de defensas contra una cierta capacidad."
+	(is-a DE+POSESI%C3%93N)
+	(role concrete)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes CRIATURAS)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes CAPACIDADES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass NECESARIO+PARA+IR "Para acceder a algunas localizaciones serán necesarias tener ciertas capacidades."
+	(is-a DE+POSESI%C3%93N)
+	(role concrete)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes LOCALIZACIONES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes CAPACIDADES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass TIENE+INNATO "Representan las capacidades que un ser posee de forma natural, como Medusa con la petrificación."
+	(is-a DE+POSESI%C3%93N)
+	(role concrete)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes CAPACIDADES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass DE+DESEO "Representa el anhelo de los seres de que acontezcan determinados sucesos."
+	(is-a RELACIONES)
+	(role abstract)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Porqu%C3%A9
+;+		(comment "Representa la razón que ha provocado la aparición de un determinado deseo.")
+		(type INSTANCE)
+;+		(allowed-classes DE+DESEO)
+;+		(cardinality 0 1)
+		(create-accessor read-write)))
+
+(defclass QUIERE+CAPACIDAD "Representa el anhelo de un ser de obtener una determinada capacidad para lograr sus objetivos."
+	(is-a DE+DESEO)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes CAPACIDADES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass QUIERE+IR "Representa el anhelo de un ser de llegar a un determinado lugar para lograr sus objetivos."
+	(is-a DE+DESEO)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes LOCALIZACIONES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass QUIERE+LIBERAR "Representa el anhelo de un ser de liberar a un determinado ser para lograr sus objetivos."
+	(is-a DE+DESEO)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass QUIERE+MATAR "Representa el anhelo de un ser de matar a un determinado ser para lograr sus objetivos."
+	(is-a DE+DESEO)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass QUIERE+LOCALIZAR "Representa el anhelo de un ser de localizar a un determinado ser para lograr sus objetivos."
+	(is-a DE+DESEO)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass QUIERE+OBJETO "Representa el anhelo de un ser de obtener un determinado objeto para lograr sus objetivos."
+	(is-a DE+DESEO)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes OBJETOS)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass QUIERE+ROBAR "Representa el anhelo de un ser de robar a un determinado ser para lograr sus objetivos."
+	(is-a DE+DESEO)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass DE+LOCALIZACI%C3%93N "Representa el como un determinado ser se ha relacionado con una localización."
+	(is-a RELACIONES)
+	(role abstract)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes LOCALIZACIONES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass CONOCE "Representa que un ser sabe de la existencia de una determinada localización."
+	(is-a DE+LOCALIZACI%C3%93N)
+	(role concrete))
+
+(defclass EST%C3%81 "Representa que un ser está presente actualmente en una determinada localización."
+	(is-a DE+LOCALIZACI%C3%93N)
+	(role concrete))
+
+(defclass HA+ESTADO "Representa que un ser ha estado en una determianda localización previamente."
+	(is-a DE+LOCALIZACI%C3%93N)
+	(role concrete))
+
+(defclass PUEDE "Representa la capacidad de un determinado ser de realizar una cierta acción."
+	(is-a RELACIONES)
+	(role abstract)
+	(single-slot Sujeto1
+;+		(comment "Concepto que participa en una relación como el \"emisor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass PUEDE+IR "Representa que un ser puede llegar a una determinada localización."
+	(is-a PUEDE)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes LOCALIZACIONES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass PUEDE+MATAR "Representa que un ser puede matar a un determinado ser"
+	(is-a PUEDE)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass PUEDE+ROBAR "Representa que un ser puede robar a un determinado ser."
+	(is-a PUEDE)
+	(role concrete)
+	(single-slot Sujeto2
+;+		(comment "Concepto que participa en una relación como el \"receptor\".")
+		(type INSTANCE)
+;+		(allowed-classes SERES)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass LOCALIZACIONES "Cualquier forma de localización en un contexto geográfico.\n\nhttps://es.wikipedia.org/wiki/Localizaci%C3%B3n_geogr%C3%A1fica"
+	(is-a USER)
+	(role concrete)
+	(single-slot Nombre
+;+		(comment "Palabra que designa o identifica seres animados o inanimados.\n\nhttps://dle.rae.es/nombre?m=form")
+		(type STRING)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))

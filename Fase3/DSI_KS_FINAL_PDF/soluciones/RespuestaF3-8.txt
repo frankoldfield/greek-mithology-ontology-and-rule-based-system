@@ -1,0 +1,40 @@
+El Dios de la Guerra, Ares, quiere poner a prueba a su siervo Kratos haciendo que, sin que este lo sepa, mate a su familia
+Ares quiere localizar a Lisandra
+Ares quiere localizar a Caliope
+Para que cumpla su mision, Ares le entrega a Kratos las Espadas del Caos
+Kratos ha matado a Caliope
+Kratos ha matado a Lisandra
+En consecuencia de las mentiras de Ares, Kratos ha matado a toda su familia
+Esto provocó que el enojo de Kratos recaiga sobre Ares
+El enojo de Kratos ha tornado el destino a su suerte, pues Atenea ha decidido bendecirlo con su favor. Sin embargo, esto conlleva que Ares querrá su venganza
+Gracias al favor de Atenea, Kratos consigue la localizacion de la Hidra, que será el proximo objetivo en su caceria...
+Para derrotar a Hidra, Kratos necesita la capacidad Velocidad
+Llegó a los oídos de Poseidon, cuyos mares peligraban debido a la Hidra, que Kratos queria matar a la criatura. Por ello, le otorgó su favor
+Ante la necesidad de Kratos, que necesita la capacidad Velocidad, Poseidon le otorga IraPoseidon
+Kratos está preparado para el combate con Hidra
+Kratos se va a HogarHidra porque Kratos quiere matar a Hidra
+Al haber matado a Hidra, Kratos consigue su cabeza
+Kratos ha matado a la Hidra, demostrando así su valía. Esto hace que Atenea, orgullosa del heroe, le de la localización del Titan Cronos
+Kratos se va a HogarCronos porque Kratos quiere matar a Titan Cronos
+El Titan Cronos ha apresado a Kratos
+Ares aprovechó que Kratos estaba indefenso en la prisión de Cronos para asesinarlo
+Por haber matado a Kratos, Ares consigue CabezaHidra
+Por haber matado a Kratos, Ares consigue IraPoseidon
+Por haber matado a Kratos, Ares consigue EspadasCaos
+Los Titanes, deseando una venganza hacia los Dioses del Olimpo, decidieron darle una segunda oportunidad a Kratos, devolviéndolo a la vida
+En la espalda de Cronos, Kratos encontro un atisbo de esperanza en una caja que encontro en ese mismo lugar: la Caja de Pandora. Con esto, Kratos estaba preparado para su venganza
+Kratos se va a HogarAres
+Kratos, en este momento, es capaz de matar a Ares al dominar la capacidad Matadioses
+Kratos ha matado a Ares
+Por haber matado a Ares, Kratos consigue EspadasCaos
+Por haber matado a Ares, Kratos consigue IraPoseidon
+Por haber matado a Ares, Kratos consigue CabezaHidra
+
+ -------------------------
+|Objetivos del escenario 8|
+ -------------------------
+  |
+  |--> Se ha cumplido el objetivo: Kratos Mata Ares
+
+	Se han logrado 1 de 1 objetivos!! :)
+

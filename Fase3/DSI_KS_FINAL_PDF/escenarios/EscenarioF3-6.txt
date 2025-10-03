@@ -1,0 +1,13 @@
+OBJETIVO Andromeda Libera Perseo
+
+Hechos a eliminar de la base de conocimiento:
+ELIMINAR Humano Andromeda
+ELIMINAR Teseo Esta Atenas
+
+Condiciones:
+Heroe Andromeda
+Andromeda Esta Atenas
+Andromeda Localiza Ariadna
+Hefesto Favorece Andromeda
+Minos QuiereObjeto CoronaCreta
+Minos Enojado Perseo

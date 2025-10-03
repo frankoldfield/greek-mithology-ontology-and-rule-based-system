@@ -1,0 +1,151 @@
+Al tener el mismo objetivo, los heroes Heracles y Teseo quieren eliminarse mutuamente
+Al tener el mismo objetivo, los heroes Heracles y Perseo quieren eliminarse mutuamente
+Al tener el mismo objetivo, los heroes Teseo y Perseo quieren eliminarse mutuamente
+Minos es consciente de que la manera de conseguir CoronaCreta es robando a ReyCreta, a no ser que este se lo de...
+Minos quería robar a ReyCreta, pero, al no poder, decide que podría matarle
+Poseidon está enojado con Casiopea, por lo que Poseidon ha liberado a Ceto
+Poseidon está enojado con Casiopea, por lo que Ceto ha apresado a Andromeda
+Para liberar a Andromeda, Heracles decide matar a Ceto
+Para derrotar a Ceto, Heracles necesita la capacidad Petrificar
+Heracles quiere localizar a Ceto
+Para conseguir la capacidad Petrificar, Heracles decide matar a Medusa
+Para derrotar a Medusa, Heracles necesita la capacidad Reflectante
+Para derrotar a Medusa, Heracles necesita la capacidad Vuelo
+Para derrotar a Medusa, Heracles necesita la capacidad Invisibilidad
+Heracles quiere localizar a Medusa
+Para conseguir la capacidad Reflectante, Heracles decide que sería buena idea robarle a Ariadna
+Heracles quiere localizar a Ariadna
+Para conseguir la capacidad Vuelo, Heracles decide que sería buena idea robarle a Ninfas
+Heracles quiere localizar a Ninfas
+Para liberar a Andromeda, Teseo decide matar a Ceto
+Para derrotar a Ceto, Teseo necesita la capacidad Petrificar
+Teseo quiere localizar a Ceto
+Para conseguir la capacidad Petrificar, Teseo decide matar a Medusa
+Para derrotar a Medusa, Teseo necesita la capacidad Reflectante
+Para derrotar a Medusa, Teseo necesita la capacidad Vuelo
+Teseo quiere localizar a Medusa
+Para conseguir la capacidad Reflectante, Teseo decide que sería buena idea robarle a Ariadna
+Teseo quiere localizar a Ariadna
+Para conseguir la capacidad Vuelo, Teseo decide que sería buena idea robarle a Ninfas
+Teseo quiere localizar a Ninfas
+Para liberar a Andromeda, Perseo decide matar a Ceto
+Para derrotar a Ceto, Perseo necesita la capacidad Petrificar
+Para conseguir la capacidad Petrificar, Perseo decide matar a Medusa
+Para derrotar a Medusa, Perseo necesita la capacidad Reflectante
+Para derrotar a Medusa, Perseo necesita la capacidad Vuelo
+Para derrotar a Medusa, Perseo necesita la capacidad Invisibilidad
+Para derrotar a Medusa, Perseo necesita la capacidad Letal
+Al codiciar Perseo EscudoBronce, Atenea se lo entrega
+Hefesto ha pulido el Escudo de Bronce para Perseo, dandole asi la capacidad Reflectante y convirtiendolo en el Escudo Espejo
+Ante la necesidad de Perseo, que necesita la capacidad Invisibilidad, Hades le otorga CascoHades
+Ante la necesidad de Perseo, que necesita la capacidad Letal, Hefesto le otorga EspadaIndestructible
+Para conseguir la capacidad Vuelo, Perseo decide que sería buena idea robarle a Ninfas
+Perseo quiere localizar a Ninfas
+Por tener el favor de Atenea, Hades  y Hermes, Perseo ha localizado a Grayas
+Minos le pide ayuda a Poseidon para convertirse en el Rey de Creta
+Poseidon ofrece su ayuda a Minos para derrotar a ReyCreta
+Por haber matado a ReyCreta, Poseidon consigue CoronaCreta
+Al codiciar Minos CoronaCreta, Poseidon se lo entrega
+Poseidon le entrega a Minos un toro blanco para que este lo mate. Sin embargo, la belleza del toro hizo que Minos quisiera quedarse con el
+Ante el enojo de Poseidon al descubrir que Minos no cumplió con el sacrificio, hizo que Pasifae, esposa de Minos,se enamorase del Toro Blanco como venganza
+Poseidon está enojado con Minos y Minos ha domado a ToroCreta, por lo que ToroCreta está enamorado de Pasifae
+Del amor entre Pasifae y el Toro surgió una criatura, mitad hombre y mitad toro, grotesca y fruto del enojo de un Dios. A esta criatura se le conocio como Minotauro: el Toro de Minos
+Teseo ha decidido matar al Minotauro
+Cuando Minos vió a la aberrante criatura, decidió encomendarle a Dedalo, un famoso arquitecto, la construcción de un laberinto del que nadie pudiera salir, de forma que pudiera esconder ahí al monstruo
+Una vez construido el laberinto, Minos trasladó al Minotauro a este para dejar atrás su vergüenza
+Teseo quiere localizar a Minotauro
+Para matar al Minotauro, Teseo ha de viajar a la isla de Creta
+Heracles se va a HogarPerseo porque Heracles quiere matar a Perseo
+Teseo se va a HogarPerseo porque Teseo quiere matar a Perseo
+Perseo se va a HogarGrayas porque Perseo quiere robarle a Grayas
+Perseo puede robarle a Grayas
+Perseo ha podido robarle a Grayas, consiguiendo así...
+	DienteGrayas
+	OjoGrayas
+Perseo le da a Grayas OjoGrayas y le es otorgada la ubicacion de Ninfas
+Grayas es consciente de que la manera de conseguir DienteGrayas es robando a Perseo, a no ser que este se lo de...
+Grayas quería robar a Perseo, pero, al no poder, decide que podría matarle
+Teseo se va a Creta porque Teseo quiere robarle a Ariadna
+Teseo, usando la invisibilidad, espia a Ariadna, aprendiendo sus gustos. De esta forma, la princesa se enamoró de el
+Debido al enamoramiento de Ariadna por Teseo, esta le hace entrega de HiloAriadna
+Debido al enamoramiento de Ariadna por Teseo, esta le hace entrega de EspadaOro
+Teseo ha acudido al Rey Minos para poder enfrentarse al Minotauro, por lo que este le dice dónde debe ir para encontrarlo
+Teseo está preparado para el combate con Minotauro
+Perseo se va a HogarNinfas porque Perseo quiere robarle a Ninfas
+Perseo puede robarle a Ninfas
+Perseo ha podido robarle a Ninfas, consiguiendo así...
+	SandaliasAladas
+	ZurronMagico
+Perseo está preparado para el combate con Medusa
+Ninfas es consciente de que la manera de conseguir ZurronMagico es robando a Perseo, a no ser que este se lo de...
+Ninfas quería robar a Perseo, pero, al no poder, decide que podría matarle
+Teseo se va a LaberintoCreta porque Teseo quiere matar a Minotauro
+Teseo tiene lo necesario para salir del laberinto
+Al haber matado a Minotauro, Teseo consigue su cabeza
+Por haber matado a Minotauro, Teseo consigue CuernoMinotauro
+Teseo quiere salir del laberinto
+Teseo ha conseguido salir del laberinto
+Teseo ha vuelto a Creta
+Al haber escapado alguien del laberinto que prometieron inescapable a Minos, este se enoja con Icaro y Dedalo, haciendo que los encierren en su propia creación
+Minos ha encerrado a Dedalo en el laberinto
+Minos ha encerrado a Icaro en el laberinto
+Icaro quiere salir del laberinto
+Dedalo quiere salir del laberinto
+Dedalo encuentra en el laberinto CeraAbejas y PlumasAve
+Dedalo ha creado AlasIcaro y AlasDedalo
+Dedalo Posee AlasDedalo
+Icaro Posee AlasIcaro
+Icaro tiene lo necesario para salir del laberinto
+Dedalo tiene lo necesario para salir del laberinto
+Para conseguir la capacidad Vuelo, Heracles decide que sería buena idea robarle a Icaro
+Heracles quiere localizar a Icaro
+Para conseguir la capacidad Vuelo, Teseo decide que sería buena idea robarle a Icaro
+Para conseguir la capacidad Vuelo, Heracles decide que sería buena idea robarle a Dedalo
+Heracles quiere localizar a Dedalo
+Para conseguir la capacidad Vuelo, Teseo decide que sería buena idea robarle a Dedalo
+Icaro ha muerto al volar muy cerca del sol
+Perseo se va a HogarPerseo porque Perseo quiere matar a Heracles
+Heracles se va a HogarNinfas porque Heracles quiere robarle a Perseo
+Teseo se va a HogarNinfas porque Teseo quiere robarle a Perseo
+Teseo puede robarle a Ninfas
+Perseo se va a HogarMedusa porque Perseo quiere matar a Medusa
+Por haber matado a Medusa, Perseo consigue CabezaMedusa
+Perseo está preparado para el combate con Ceto
+Una vez Perseo había derrotado a Medusa, vi, a lo lejos, a Andromeda apresada, de quien se enamoró
+Perseo se va a HogarNinfas porque Perseo quiere matar a Heracles
+Perseo puede robarle a Ninfas
+Ninfas quería robar a Perseo, pero, al no poder, decide que podría matarle
+Teseo se va a HogarMedusa porque Teseo quiere robarle a Perseo
+Heracles se va a HogarMedusa porque Heracles quiere robarle a Perseo
+Perseo se va a HogarCeto porque Perseo quiere matar a Ceto
+Al haber matado a Ceto, Perseo consigue su cabeza
+Al matar a Ceto, Perseo ha liberado a Andromeda
+Perseo se va a HogarMedusa porque Perseo quiere matar a Teseo
+Perseo se va a Atenas
+Teseo se va a Atenas porque Teseo quiere matar a Perseo
+Perseo se va a HogarMedusa porque Perseo quiere matar a Heracles
+Teseo se va a HogarMedusa porque Teseo quiere matar a Heracles
+Heracles se va a Atenas
+Teseo se va a Atenas porque Teseo quiere matar a Heracles
+Perseo se va a Atenas porque Perseo quiere matar a Heracles
+Tras una intensa batalla entre Teseo y Heracles, las Hermanas del Destino decidieron que el vencedor sería Teseo
+Tras una intensa batalla entre Perseo y Teseo, las Hermanas del Destino decidieron que el vencedor sería Perseo
+Por haber matado a Teseo, Perseo consigue CuernoMinotauro
+Por haber matado a Teseo, Perseo consigue CabezaMinotauro
+Por haber matado a Teseo, Perseo consigue EspadaOro
+Por haber matado a Teseo, Perseo consigue HiloAriadna
+Por haber matado a Teseo, Perseo consigue EspadaTeseo
+Por haber matado a Teseo, Perseo consigue AnilloGiges
+
+ -------------------------
+|Objetivos del escenario 7|
+ -------------------------
+  |
+  |--> Se ha cumplido el objetivo: Perseo Posee CabezaCeto
+  |
+  |--> Se ha cumplido el objetivo: Perseo Posee CabezaMinotauro
+  |
+  |--> Se ha cumplido el objetivo: Perseo Posee CabezaMedusa
+
+	Se han logrado 3 de 3 objetivos!! :)
+

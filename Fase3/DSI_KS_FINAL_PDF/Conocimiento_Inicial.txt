@@ -1,0 +1,185 @@
+--------------CONOCIMIENTO_BASE--------------
+Capacidad Letal
+Capacidad Vuelo
+Capacidad Invisibilidad
+Capacidad Petrificar
+Capacidad Contenedor
+Capacidad Reflectante
+Capacidad Domar
+Capacidad Imperdible
+Capacidad Velocidad
+Capacidad Matadioses
+
+
+--------------MITO_CASIOPEA--------------
+--------------------------->SERES
+Heroe Perseo
+DiosMayor Zeus
+CriaturaMitologica Ceto
+Marina Ceto
+CriaturaMitologica Kraken
+Marina Kraken
+DiosMayor Poseidon
+Humano Andromeda
+Humano Casiopea
+DiosMayor Hades
+CriaturaMitologica Medusa
+Terrestre Medusa
+DiosMenor Grayas
+DiosMenor Ninfas
+DiosMayor Hermes
+DiosMayor Hefesto
+DiosMayor Atenea
+
+--------------------------->OBJETOS
+ObjetoMitologico CascoHades
+ObjetoMitologico ZurronMagico
+ObjetoMitologico SandaliasAladas
+ObjetoNormal HozAcero
+ObjetoMitologico EspadaIndestructible
+ObjetoMitologico EscudoBronce
+ObjetoNormal DienteGrayas
+ObjetoNormal OjoGrayas
+ObjetoMitologico CabezaMedusa
+
+--------------------------->RELACIONES
+CascoHades Domina Invisibilidad
+Medusa Domina Petrificar
+HozAcero Domina Letal
+EspadaIndestructible Domina Letal
+SandaliasAladas Domina Vuelo
+CabezaMedusa Domina Petrificar
+ZurronMagico Domina Contenedor
+
+Medusa Debil Reflectante
+Medusa Debil Vuelo
+Medusa Debil Invisibilidad
+Medusa Debil Letal
+Ceto Debil Petrificar
+
+Perseo Localiza Medusa
+Perseo Localiza Ceto
+Atenea Localiza Grayas
+Hades Localiza Grayas
+Hermes Localiza Grayas
+Grayas Localiza Ninfas
+
+Medusa Posee CabezaMedusa
+Grayas Posee OjoGrayas
+Grayas Posee DienteGrayas
+Ninfas Posee ZurronMagico
+Ninfas Posee SandaliasAladas
+Hermes Posee HozAcero
+Hades Posee CascoHades
+Hefesto Posee EspadaIndestructible
+Atenea Posee EscudoBronce
+
+Zeus Padre Perseo
+Casiopea Padre Andromeda
+Poseidon Apresa Ceto
+
+Zeus Favorece Perseo
+
+
+--------------MITO_MINOTAURO--------------
+--------------------------->SERES
+Humano Dedalo
+Humano Icaro
+Humano Ariadna
+Humano ReyCreta
+
+Heroe Teseo
+Heroe Heracles
+
+Semidios Minos
+
+CriaturaNormal ToroCreta
+Terrestre ToroCreta
+
+Semidios Pasifae
+
+------------LOCALIZACIONES-------
+Localizacion Creta
+Localizacion Atenas
+
+------------ESTA------------------
+Dedalo Esta Creta
+Icaro Esta Creta
+Ariadna Esta Creta
+Minos Esta Creta
+ToroCreta Esta Creta
+Pasifae Esta Creta
+ReyCreta Esta Creta
+Teseo Esta Atenas
+
+--------------------------->OBJETOS
+ObjetoNormal HiloAriadna
+ObjetoNormal EspadaTeseo
+ObjetoNormal CoronaCreta
+ObjetoMitologico EspadaOro
+ObjetoMitologico AnilloGiges
+
+--------------------------->RELACIONES
+HiloAriadna Domina Imperdible
+EspadaTeseo Domina Letal
+EspadaOro Domina Reflectante
+AnilloGiges Domina Invisibilidad
+
+Ariadna Posee HiloAriadna
+Ariadna Posee EspadaOro
+Teseo Posee EspadaTeseo
+ReyCreta Posee CoronaCreta
+Teseo Posee AnilloGiges
+
+Zeus Padre Minos
+Dedalo Padre Icaro
+Zeus Padre Heracles
+
+Poseidon Doma ToroCreta
+
+Zeus Favorece Heracles
+Zeus Favorece Minos
+
+Teseo Conoce Creta
+
+Heracles TieneInnato Letal
+
+
+--------------MITO_KRATOS--------------
+--------------------------->SERES
+Heroe Kratos
+
+Humano Lisandra
+Humano Caliope
+
+DiosMayor Ares
+
+CriaturaMitologica Hidra
+Marina Hidra
+
+Titan Cronos
+
+--------------------------->OBJETOS
+ObjetoMitologico EspadasCaos
+ObjetoMitologico IraPoseidon
+ObjetoMitologico CajaPandora
+
+--------------------------->RELACIONES
+IraPoseidon Domina Velocidad
+CajaPandora Domina Matadioses
+EspadasCaos Domina Letal
+
+Poseidon Posee IraPoseidon
+Ares Posee EspadasCaos
+
+Hidra Debil Letal
+Hidra Debil Velocidad
+
+Kratos Padre Caliope
+Lisandra Padre Caliope
+
+Kratos Enamora Lisandra
+Lisandra Enamora Kratos
+
+Kratos Localiza Lisandra
+Kratos Localiza Caliope

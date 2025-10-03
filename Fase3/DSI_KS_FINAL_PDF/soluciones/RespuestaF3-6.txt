@@ -1,0 +1,40 @@
+Minos es consciente de que la manera de conseguir CoronaCreta es robando a ReyCreta, a no ser que este se lo de...
+Minos quería robar a ReyCreta, pero, al no poder, decide que podría matarle
+Minos le pide ayuda a Poseidon para convertirse en el Rey de Creta
+Poseidon ofrece su ayuda a Minos para derrotar a ReyCreta
+Por haber matado a ReyCreta, Poseidon consigue CoronaCreta
+Al codiciar Minos CoronaCreta, Poseidon se lo entrega
+Poseidon le entrega a Minos un toro blanco para que este lo mate. Sin embargo, la belleza del toro hizo que Minos quisiera quedarse con el
+Ante el enojo de Poseidon al descubrir que Minos no cumplió con el sacrificio, hizo que Pasifae, esposa de Minos,se enamorase del Toro Blanco como venganza
+Poseidon está enojado con Minos y Minos ha domado a ToroCreta, por lo que ToroCreta está enamorado de Pasifae
+Del amor entre Pasifae y el Toro surgió una criatura, mitad hombre y mitad toro, grotesca y fruto del enojo de un Dios. A esta criatura se le conocio como Minotauro: el Toro de Minos
+Andromeda ha decidido matar al Minotauro
+Para derrotar a Minotauro, Andromeda necesita la capacidad Letal
+Para derrotar a Minotauro, Andromeda necesita la capacidad Reflectante
+Al codiciar Andromeda EscudoBronce, Atenea se lo entrega
+Hefesto ha pulido el Escudo de Bronce para Andromeda, dandole asi la capacidad Reflectante y convirtiendolo en el Escudo Espejo
+Cuando Minos vió a la aberrante criatura, decidió encomendarle a Dedalo, un famoso arquitecto, la construcción de un laberinto del que nadie pudiera salir, de forma que pudiera esconder ahí al monstruo
+Minos ha encerrado a Perseo en el laberinto
+Ante la necesidad de Andromeda, que necesita la capacidad Letal, Hefesto le otorga EspadaIndestructible
+Una vez construido el laberinto, Minos trasladó al Minotauro a este para dejar atrás su vergüenza
+Perseo se ha adentrado en el laberinto y el Minotauro lo ha capturado
+Andromeda quiere localizar a Minotauro
+Para matar al Minotauro, Andromeda ha de viajar a la isla de Creta
+Andromeda se va a Creta
+Andromeda ha acudido al Rey Minos para poder enfrentarse al Minotauro, por lo que este le dice dónde debe ir para encontrarlo
+Andromeda está preparado para el combate con Minotauro
+Andromeda se va a LaberintoCreta porque Andromeda quiere matar a Minotauro
+Al haber matado a Minotauro, Andromeda consigue su cabeza
+Por haber matado a Minotauro, Andromeda consigue CuernoMinotauro
+Al matar a Minotauro, Andromeda ha liberado a Perseo
+Andromeda quiere salir del laberinto
+Perseo quiere salir del laberinto
+
+ -------------------------
+|Objetivos del escenario 6|
+ -------------------------
+  |
+  |--> Se ha cumplido el objetivo: Andromeda Libera Perseo
+
+	Se han logrado 1 de 1 objetivos!! :)
+

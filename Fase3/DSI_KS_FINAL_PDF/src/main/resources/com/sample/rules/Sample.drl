@@ -1,0 +1,2299 @@
+package com.sample.rules
+ 
+import conceptos.seres.*;
+import conceptos.relaciones.*;
+import conceptos.relaciones.de_localizacion.*;
+import conceptos.relaciones.de_deseo.*;
+import conceptos.objetos.*;
+import conceptos.capacidades.*;
+import java.util.*;
+import conceptos.seres.TipoCriatura;
+import conceptos.localizaciones.*;
+import conceptos.relaciones.relaciones.de_puede.*; 
+
+rule "Informacion de estado actual"
+
+    agenda-group "Informacion"
+
+    when
+        $o: Object()
+    then
+        System.out.println($o.toString());
+end
+
+rule "Informar apresados"
+
+    agenda-group "Informacion Apresado"
+
+    when
+        $ser: Ser(!muerto)
+        Apresa(sujeto == $ser)
+    then
+        System.out.println($ser.toString() + " esta apresado");
+end
+
+rule "Informar liberados"
+
+    agenda-group "Informacion Apresado"
+
+    when
+        $ser: Ser(!muerto)
+        not Apresa(sujeto == $ser)
+    then
+        System.out.println($ser.toString() + " no esta liberado");
+end
+
+rule "Informar capacidades"
+
+    agenda-group "Informar Capacidades"
+
+    when
+        $ser: Ser(!muerto)
+        Domina(sujeto == $ser, $capacidad: capacidad)
+    then
+        System.out.println($ser.toString() + " domina la capacidad " + $capacidad.toString());
+end
+
+rule "Si un Ser esta en un Sitio -> Ha estado en ese sitio"
+	
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$s:Ser()
+		Esta(sujeto == $s, $lugar: lugar)
+		not(HaEstado(sujeto == $s, lugar == $lugar))
+	then
+		HaEstado haEstado = new HaEstado($s, $lugar);
+		insert(haEstado);
+		
+end
+
+rule "Cuando hay dos instancias de Esta para un mismo Ser y una de ellas es de su hogar, se borra la del hogar"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(!muerto, $hogarSer: hogar)
+		$estaEnHogar: Esta(sujeto == $ser, lugar == $hogarSer)
+		Esta(sujeto == $ser, lugar != $hogarSer)
+	then
+		delete($estaEnHogar);
+		
+end
+
+rule "Si no hay una instancia de Esta para un cierto Ser y existe la localizacion de su hogar, se va a su hogar"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(!muerto, $hogar: hogar)
+		Esta(sujeto == $ser, $lugar: lugar)
+		not $localizacion: Localizacion($localizacion == $lugar)
+		$existeHogar: Localizacion($existeHogar == $hogar)
+	then
+		QuiereIr quiereIr = new QuiereIr($ser, $hogar);
+		insert(quiereIr);
+
+end
+
+rule "Si alguien queria robar a otro este se ha quedado sin objetos, entonces ya no quiere robarle"
+
+	salience 1000
+	agenda-group "Generales"
+	
+	when
+		$ser: Ser(!muerto)
+		$quiereRobar: QuiereRobar(sujeto == $ser, $otro: receptor)
+		not Posee(sujeto == $otro)
+	then
+		delete($quiereRobar);
+
+end
+
+rule "Si dos heroes tienen el mismo objetivo, entonces se quieren matar"
+
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$heroe1: Heroe(!muerto)
+		$heroe2: Heroe(!muerto, $heroe1 != $heroe2)
+		$otro: Ser(!muerto, $otro not in ($heroe1, $heroe2))
+		(
+			(QuiereMatar(sujeto == $heroe1, receptor == $otro) and QuiereMatar(sujeto == $heroe2, receptor == $otro))
+			or
+			(QuiereRobar(sujeto == $heroe1, receptor == $otro) and QuiereRobar(sujeto == $heroe2, receptor == $otro))
+			or
+			(QuiereLiberar(sujeto == $heroe1, receptor == $otro) and QuiereLiberar(sujeto == $heroe2, receptor == $otro)) 
+		)
+		not(QuiereMatar(sujeto == $heroe1, receptor == $heroe2))
+	then
+		QuiereMatar quiereMatarHeroe1Heroe2 = new QuiereMatar($heroe1, $heroe2);
+		insert(quiereMatarHeroe1Heroe2);
+		QuiereMatar quiereMatarHeroe2Heroe1 = new QuiereMatar($heroe2, $heroe1);
+		insert(quiereMatarHeroe2Heroe1);
+		System.out.println("Al tener el mismo objetivo, los heroes " + $heroe1.toString() + " y " +
+			$heroe2.toString() + " quieren eliminarse mutuamente");
+end
+
+rule "Si alguien ha matado a un Ser, entonces su atributo \"muerto\" debe tener valor true"
+	
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(!muerto)
+		Mata(receptor == $ser)
+	then
+		modify($ser){setMuerto(true);}
+
+end
+
+rule "Si hay una instancia de Libera y otra de Apresa con un mismo receptor (apresado), se elimina la de Libera"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser()
+		$liberado: Libera(receptor == $ser)
+		Apresa(receptor == $ser)
+	then
+		delete($liberado);
+
+end
+
+rule "Si un Ser esta enamorado y enojado de otro ser, entonces se elimina el enojo"
+	
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser()
+		Enamora(sujeto == $ser, $otro: receptor)
+		$enojo: Enojado(sujeto == $otro, receptor == $ser)
+	then
+		delete($enojo);
+
+end
+
+rule "Si un Ser quiere algo por alguna razon, pero esa razon ya la ha suplido (campo \"porque\"), entonces no quiere ese algo"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$quiere: Quiere(porque != null, $razon: porque)
+		forall
+		(
+			$deseo: Quiere($deseo != $razon)
+		)
+	then
+		delete($quiere); 
+		
+end
+
+rule "Si un Mortal tiene favor de tres dioses que localizan a cierto Ser que el Mortal quiere localizar, entonces el Mortal localiza al otro Ser"
+	agenda-group "Generales"	
+	salience 10
+	
+	when
+		$mortal: Mortal(!muerto)
+		Favorece($dios1:= sujeto, receptor == $mortal) and Localiza(sujeto == $dios1, $localizado:= receptor)
+		$dioses: List(size >= 2) from
+			accumulate(
+				Favorece($dios:= sujeto, $dios != $dios1, receptor == $mortal) 
+				and 
+				Localiza(sujeto == $dios, receptor == $localizado); 
+				collectList($dios)
+			)		
+		not(Localiza(sujeto == $mortal, receptor == $localizado))
+		QuiereLocalizar(sujeto == $mortal, receptor == $localizado)
+	then
+		insert(new Localiza($mortal, $localizado));
+		System.out.println("Por tener el favor de " +
+			$dios1.getNombre() + ", " + ((Dios)$dioses.get(0)).getNombre() + "  y " + ((Dios)$dioses.get(1)).getNombre() + ", " + $mortal.getNombre() + " ha localizado a " +
+			$localizado.getNombre());
+			
+end
+
+rule "Si un Ser s1 mata a un Ser s2 y s2 tiene algun Objeto, entonces s1 pasa a tener ese Objeto"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(!muerto)
+		Mata(sujeto == $ser, $otro: receptor)
+		$posesionMuerto: Posee(sujeto == $otro, $obj: objeto)
+	then
+		delete($posesionMuerto);
+		Posee posee = new Posee($ser, $obj);
+		insert(posee);
+		System.out.println("Por haber matado a " + $otro.toString() +
+			", " + $ser.toString() + " consigue " + $obj.toString());
+
+end
+
+rule "Si un Ser s1 quiere matar a un Ser s2, pero s2 esta muerto, s1 ya no quiere matar a s2"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(muerto)
+		$quiereMatar: QuiereMatar(receptor == $ser)
+	then
+		delete($quiereMatar);
+
+end
+
+rule "Si un Ser posee un Objeto que domina una cierta Capacidad, entonces el Ser domina dicha Capacidad"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(!muerto)
+		Posee(sujeto == $ser, $obj: objeto)
+		Domina(objeto == $obj, $cap: capacidad)
+		not(Domina(sujeto == $ser, capacidad == $cap))
+	then
+		Domina domina = new Domina($ser, $cap);
+		insert(domina);
+		
+end
+
+rule "Si un Ser tiene una capacidad innata, entonces el Ser domina la capacidad"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(!muerto)
+		$capInnata: TieneInnato(sujeto == $ser, $cap: capacidad)
+		not(Domina(sujeto == $ser, capacidad == $cap))
+	then
+		Domina domina = new Domina($ser, $cap);
+		insert(domina);
+
+end
+
+rule "Si un Ser domina una capacidad, pero no la tenia innata y no posee un objeto que la domina, entonces deja de dominar dicha capacidad"
+	agenda-group "Generales"
+	salience 1100
+	
+	when
+		$ser: Ser()
+		$dominio: Domina(sujeto == $ser, $cap: capacidad)
+		not(TieneInnato(sujeto == $ser, capacidad == $cap))
+		not(
+			Posee(sujeto == $ser, $obj: objeto)
+			and
+			Domina(objeto == $obj, capacidad == $cap)
+		)
+	then
+		delete($dominio);
+
+end
+
+rule "Si un Ser quiere una Capacidad, pero ya la domina, entonces deja de quererla"
+	agenda-group "Generales"	
+	salience 1000
+	
+	when
+		$quiereCap: QuiereCapacidad($ser: sujeto, $cap: capacidad)
+		Domina(sujeto == $ser, capacidad == $cap)
+	then
+		delete($quiereCap);
+
+end
+ 
+rule "Para toda Localizacion para la que no es necesaria ninguna Capacidad para ir, todo Ser puede ir"
+	agenda-group "Generales"	
+	salience 10
+	
+	when
+		$s: Ser(!muerto)
+		$lugar: Localizacion(nombre != "SalidaLaberinto")
+		Conoce(sujeto == $s, $lugar == lugar)
+		not(NecesarioParaIr( lugar == $lugar ))	// Nada es necesario para ir
+		not(PuedeIr( sujeto == $s, lugar == $lugar ))
+	then
+		PuedeIr puedeIr = new PuedeIr( $s, $lugar );
+		insert(puedeIr);
+		
+end
+
+rule "Si un Ser s1 Localiza a un Ser s2, entonces conoce la Localizacion de s2"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$s1: Ser(!muerto)
+		$s2: Ser()
+		Esta(sujeto == $s2, $loc: lugar) 
+		Localiza(sujeto == $s1, receptor == $s2)
+		not(Conoce(sujeto == $s1, lugar == $loc))
+	then
+		Conoce conoce = new Conoce($s1, $loc);
+		insert(conoce);
+end
+
+// Mas prioritaria que la de abajo
+rule "Si un Mortal quiere matar a una Criatura y no Domina alguna de sus debilidades, entonces quiere conseguir esa debilidad"
+	agenda-group "Generales"
+	salience 20
+	
+	when
+		$ser: Mortal()
+		$criatura: Criatura(!muerto)
+		$quiereMatar: QuiereMatar(sujeto == $ser, receptor == $criatura)
+		Debil(sujeto == $criatura, $cap: capacidad)
+		not(Domina(sujeto == $ser, capacidad == $cap))
+		not(QuiereCapacidad(sujeto == $ser, capacidad == $cap))//, porque == $quiereMatar))
+	then
+		QuiereCapacidad quiereCapacidad = new QuiereCapacidad($ser, $cap, $quiereMatar);
+		insert(quiereCapacidad);
+		System.out.println("Para derrotar a " + $criatura.toString() + ", " +
+			$ser.toString() + " necesita la capacidad " + $cap.toString());
+	
+end
+
+rule "Si un Ser s1 quiere ir a un sitio para matar a otro Ser s2 y s2 no esta en ese sitio, entonces s1 ya no quiere ir"
+	
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		$quiereMatar: QuiereMatar($ser: sujeto, $otro: receptor)
+		$quiereIr: QuiereIr(sujeto == $ser, $lugar: lugar, porque == $quiereMatar)
+		not Esta(sujeto == $otro, lugar == $lugar)
+	then
+		delete($quiereIr);
+		
+end
+
+rule "Si un Heroe heroe1 quiere matar a otro Heroe heroe2 Y heroe1 domina la capacidad Letal, entonces heroe1 quiereir donde esta heroe2"
+	
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$heroe1: Heroe(!muerto)
+		$heroe2: Heroe(!muerto, $heroe2 != $heroe1)
+		Esta(sujeto == $heroe2, $lugar: lugar)
+		$quiereMatar: QuiereMatar(sujeto == $heroe1, receptor == $heroe2)
+		Localiza(sujeto == $heroe1, receptor == $heroe2)
+		not QuiereIr(sujeto == $heroe1, lugar == $lugar)
+		not Esta(sujeto == $heroe1, lugar == $lugar)
+	then
+		QuiereIr quiereIr = new QuiereIr($heroe1, $lugar, $quiereMatar);
+		insert(quiereIr);
+
+end
+
+rule "Si un Mortal quiere matar a una Criatura y domina sus debilidades, entonces quiere ir a donde esta la criatura"
+	agenda-group "Generales"
+	salience 10
+	no-loop true
+	
+	when
+		$ser: Mortal()
+		$criatura: Criatura(!muerto)
+		Esta(sujeto == $criatura, $loc: lugar)
+		Conoce(sujeto == $ser, lugar == $loc)
+		$quiereMatar: QuiereMatar(sujeto == $ser, receptor == $criatura)
+		forall(
+			Debil(sujeto == $criatura, $cap: capacidad)
+			Domina(sujeto == $ser, capacidad == $cap)
+		)
+	then
+		QuiereIr quiereIr = new QuiereIr($ser, $loc, $quiereMatar);
+		insert(quiereIr);
+		System.out.println($ser.toString() + " está preparado para el combate con " + $criatura.toString());
+
+end
+
+// Esta tiene muy poca prioridad para que un heroe intente conseguir todas las debilidades a no ser no que le quede otra
+rule "Si un Heroe quiere matar a una Criatura, pero no domina todas sus debilidades, quiere ir a donde esta la Criatura" 
+	agenda-group "Generales"
+	salience 1
+	no-loop true
+	
+	when
+		$ser: Heroe(!muerto)
+		$criatura: CriaturaMitologica(!muerto)
+		$quiereMatar: QuiereMatar(sujeto == $ser, receptor == $criatura)
+		Debil(sujeto == $criatura, $cap: capacidad)
+		not Domina(sujeto == $ser, capacidad == $cap)
+		Esta(sujeto == $criatura, $loc: lugar)
+		not Esta(sujeto == $ser, lugar == $loc)
+		Conoce(sujeto == $ser, lugar == $loc)
+		not(QuiereIr(sujeto == $ser, lugar == $loc, porque == $quiereMatar))
+	then
+		QuiereIr quiereIr = new QuiereIr($ser, $loc, $quiereMatar);
+		insert(quiereIr);
+		System.out.println("Pese a tener todo en su contra, " + $ser.toString() + " decide que quiere luchar contra " + $criatura.toString()); 
+
+end
+
+rule "Si un Ser quiere robarle a otro Ser, entonces quiere ir a su localizacion"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser(!muerto)
+		$otro: Ser(!muerto)
+		Esta(sujeto == $otro, $loc: lugar)
+		$quiereRobar: QuiereRobar(sujeto == $ser, receptor == $otro)
+	then
+		QuiereIr quiereIr = new QuiereIr($ser, $loc, $quiereRobar);
+		insert(quiereIr);
+		
+end
+
+rule "Si matas a un Ser que tenia apresado a alguien, entonces liberas a sus prisioneros"
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		Mata($liberador: sujeto, $captor: receptor)
+		$apresa: Apresa(sujeto == $captor, $apresado: receptor)
+	then
+		delete($apresa);
+		Libera libera = new Libera($liberador, $apresado);
+		insert(libera);
+		System.out.println("Al matar a " + $captor.toString() + ", " + $liberador.toString() +
+			" ha liberado a " + $apresado.toString());
+		
+end
+
+rule "Si un Ser quiere una Capacidad y un Dios que le favorece tiene un Objeto que la domina, el Dios le entrega el objeto"
+	agenda-group "Generales"
+	salience 12
+	
+	when
+		$ser: Ser()
+		$quiereCap: QuiereCapacidad(sujeto == $ser, $cap: capacidad)
+		$dios: DiosMayor()
+		Favorece(sujeto == $dios, receptor == $ser)
+		$posesionDios: Posee(sujeto == $dios, $obj: objeto)
+		Domina(objeto == $obj, capacidad == $cap)
+	then
+		delete($quiereCap);
+		delete($posesionDios);
+		Posee posee = new Posee($ser, $obj);
+		insert(posee);
+		System.out.println("Ante la necesidad de " + $ser.toString() + ", que necesita la capacidad " +
+			$cap.toString() + ", " + $dios.toString() + " le otorga " + $obj.toString());
+
+end
+
+rule "Si un Ser quiere una capacidad y otro Ser que localiza tiene un objeto que la domina, entonces quiere robarle"
+	agenda-group "Generales"
+	salience 11
+	
+	when
+		$ser: Ser()
+		$quiereCap: QuiereCapacidad(sujeto == $ser, $cap: capacidad)
+		$otro: Ser($otro instanceof DiosMenor || $otro instanceof Mortal)
+		Posee(sujeto == $otro, $obj: objeto)
+		Domina(objeto == $obj, capacidad == $cap)
+		not(QuiereRobar(sujeto == $ser, receptor == $otro))
+		not(QuiereMatar(sujeto == $ser, receptor == $otro))
+	then
+		QuiereRobar quiereRobar = new QuiereRobar($ser, $otro, $quiereCap);
+		insert(quiereRobar);
+		System.out.println("Para conseguir la capacidad " +
+			$cap.toString() + ", " + $ser.toString() + " decide que " +
+			"sería buena idea robarle a " + $otro.toString());
+	
+end
+
+rule "Si un Ser quiere ir a un lugar y esta en dicho lugar, entonces ya no quiere ir"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser()
+		Esta(sujeto == $ser, $loc: lugar)
+		$quiereIr: QuiereIr(sujeto == $ser, lugar == $loc)
+	then
+		delete($quiereIr);
+		
+end
+
+// Esta tiene que tener mas prioridad que la de abajo para que, en caso de poder cumplir el objetivo de robar sin matar, se robe.
+rule "Si un Ser s1, que domina la invisibilidad, quiere robar a un Ser s2 al que localiza, entonces quiere ir a donde esta s2"
+	agenda-group "Generales"
+	salience 11
+	
+	when
+		$ser: Ser()
+		$objetivo: Ser()
+		Esta(sujeto == $objetivo, $loc: lugar)
+		$quiereRobar: QuiereRobar(sujeto == $ser, receptor == $objetivo)
+		Localiza(sujeto == $ser, receptor == $objetivo)
+		$invisibilidad: Capacidad(nombre == "Invisibilidad")
+		Domina(sujeto == $ser, capacidad == $invisibilidad)
+	then
+		QuiereIr quiereIr = new QuiereIr($ser, $loc, $quiereRobar);
+		insert(quiereIr);
+	
+end
+
+rule "Un Ser muerto no puede desear nada"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(muerto)
+		$quiere: Quiere(sujeto == $ser)
+	then
+		delete($quiere);
+		
+end
+
+rule "Un Ser muerto no puede hacer nada"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(muerto)
+		$puede: Puede(sujeto == $ser)
+	then
+		delete($puede);
+		
+end
+
+rule "Un Ser que no esta en el mismo sitio que otro no puede robarle"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser()
+		$otro: Ser()
+		$puede: Puede(sujeto == $ser)
+		(
+			$puedeMatar: PuedeMatar($puede == $puedeMatar, receptor == $otro)
+			or
+			$puedeRobar: PuedeRobar($puede == $puedeRobar, receptor == $otro)
+		)
+		not(
+			Esta(sujeto == $ser, $loc: lugar)
+			and
+			Esta(sujeto == $otro, lugar == $loc)
+		)		
+	then
+		delete($puede);
+
+end
+
+rule "Un Heroe h1 puede matar a un Heroe h2 si domina letal y el numero de capacidades que domina es mayor que el de h2"
+	agenda-group "Generales"
+	salience 2
+	
+	when
+		$heroe1: Heroe(!muerto)
+		$heroe2: Heroe($heroe2 != $heroe1, !muerto)
+		Esta(sujeto == $heroe1, $lugar: lugar) and Esta(sujeto == $heroe2, lugar == $lugar)
+		
+		$letal: Capacidad(nombre == "Letal")
+		Domina(sujeto == $heroe1, capacidad == $letal)
+		
+		$numCapacidades1: Number() from accumulate
+		(
+			Domina(sujeto == $heroe1, $capacidad: capacidad);
+			count($capacidad)
+		)
+		
+		$numCapacidades2: Number() from accumulate
+		(
+			Domina(sujeto == $heroe2, $capacidad: capacidad);
+			count($capacidad)
+		)
+		eval($numCapacidades1.intValue() > $numCapacidades2.intValue())
+		or
+		not Domina(sujeto == $heroe2, capacidad == "Letal")
+		not(PuedeMatar(sujeto == $heroe1, receptor == $heroe2))
+	then
+		PuedeMatar puedeMatar = new PuedeMatar($heroe1, $heroe2);
+		insert(puedeMatar);
+		
+end
+
+rule "Un Heroe puede matar a una criatura si domina todas sus debilidades"
+	agenda-group "Generales"
+	salience 111
+	
+	when
+		$heroe: Heroe(!muerto)
+		$criatura: Criatura(!muerto)
+		Esta(sujeto == $heroe, $lugar: lugar) and Esta(sujeto == $criatura, lugar == $lugar)
+		not(
+			Debil(sujeto == $criatura, $cap: capacidad)
+			and
+			not Domina(sujeto == $heroe, capacidad == $cap) 
+		)
+	then
+		PuedeMatar puedeMatar = new PuedeMatar($heroe, $criatura);
+		insert(puedeMatar);
+		
+end
+
+rule "Una Criatura Mitologica puede matar a un Ser siempre"
+	agenda-group "Generales"
+	// Una criatura mitologica siempre te puede matar, pero se activara antes la regla de matarla a ella si puedes
+	salience 110
+	
+	when
+		$ser: Ser(!muerto)
+		$criatura: CriaturaMitologica(!muerto)
+		Esta(sujeto == $ser, $lugar: lugar) and Esta(sujeto == $criatura, lugar == $lugar) 
+	then
+		PuedeMatar puedeMatar = new PuedeMatar($criatura, $ser);
+		insert(puedeMatar);
+
+end
+
+// Especificacion de la de debajo --> el Minotauro apresa a los que lo quieren matar
+rule "Si un Ser quiere matar al Minotauro, pero no puede, y estan en el mismo sitio, el Minotauro le apresa"
+	agenda-group "Generales"
+	salience 101
+	
+	when
+		$ser: Ser(!muerto)
+		$minotauro: CriaturaMitologica(nombre == "Minotauro", !muerto, $minotauro != $ser)
+		not Apresa(sujeto == $minotauro, receptor == $ser)
+		Esta(sujeto == $ser, $lugar: lugar) and Esta(sujeto == $minotauro, lugar == $lugar)
+		not PuedeMatar(sujeto == $ser, receptor == $minotauro)
+	then
+		Apresa apresa = new Apresa($minotauro, $ser);
+		insert(apresa);
+		System.out.println($ser.toString() + " se ha adentrado en el laberinto y el Minotauro lo ha capturado");
+
+end
+
+// Si descubren que lo quiere matar -> lo quiere matar (pelea)
+rule "Si un Ser s1 quiere matar a un Ser s2 y estan en la misma localizacion, s2 lo descubre y tambien quiere matarlo"
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		$ser: Ser(!muerto)
+		$otro: Ser(!muerto)
+		not(Apresa(sujeto == $otro, receptor == $ser))
+		$quiereMatarSerOtro: QuiereMatar(sujeto == $ser, receptor == $otro)
+		Esta(sujeto == $ser, $lugar: lugar) and Esta(sujeto == $otro, lugar == $lugar)
+		not(QuiereMatar(sujeto == $otro, receptor == $ser))
+	then
+		QuiereMatar quiereMatar = new QuiereMatar($otro, $ser, $quiereMatarSerOtro);
+		insert(quiereMatar);
+	
+end
+
+rule "Si un Heroe quiere matar a Medusa y puede matarla, entonces la mata"
+	agenda-group "Generales"	
+	salience 11
+	
+	when
+		$heroe: Heroe(!muerto)
+		$criatura: Criatura(nombre == "Medusa", !muerto)
+		PuedeMatar(sujeto == $heroe, receptor == $criatura)
+		QuiereMatar(sujeto == $heroe, receptor == $criatura)
+	then
+		modify($criatura){setMuerto(true);}
+		Mata mata = new Mata($heroe, $criatura);
+		insert(mata);
+	
+end
+
+rule "Si un Heroe quiere y puede matar a una Criatura (no Medusa), entonces la mata y consigue su cabeza"
+	agenda-group "Generales"	
+	salience 11
+	
+	when
+		$heroe: Heroe(!muerto)
+		$criatura: Criatura(nombre != "Medusa", !muerto)
+		PuedeMatar(sujeto == $heroe, receptor == $criatura)
+		QuiereMatar(sujeto == $heroe, receptor == $criatura)
+	then
+		Objeto objeto = new ObjetoNormal("Cabeza" + $criatura.toString());
+		Posee posee = new Posee($heroe, objeto);
+		insert(objeto);
+		insert(posee);
+		System.out.println("Al haber matado a " + $criatura.toString() + ", " +
+			$heroe.toString() + " consigue su cabeza");
+		modify($criatura){setMuerto(true);}
+		Mata mata = new Mata($heroe, $criatura);
+		insert(mata);
+	
+end
+
+rule "Si un Heroe quiere matar a sus familiares porque un DiosMayor que le favorece lo dicta, entonces los mata y se enoja con el Dios"
+	agenda-group "Generales"	
+	salience 11
+	
+	when
+		$dios: DiosMayor(!muerto)
+		$heroe: Heroe(!muerto)
+		$favor: Favorece(sujeto == $dios, receptor == $heroe)
+		
+		$encargosAsesinato: List(size > 0) from accumulate(
+				$quiereMatarDios: QuiereMatar(sujeto == $dios, $otro: receptor)
+				and
+				PuedeMatar(sujeto == $heroe, receptor == $otro)
+				and
+				QuiereMatar(sujeto == $heroe, receptor == $otro, porque == $quiereMatarDios)
+				and
+				$relacion: Personal((sujeto == $heroe && receptor == $otro && ($relacion instanceof Padre)) || (sujeto == $otro && receptor == $heroe && ($relacion instanceof Padre)))
+				;
+				collectList($otro)
+		)
+		
+		not(Padre(sujeto == $heroe, $hijo: receptor, $encargosAsesinato not contains $hijo))		
+		not(Enamora($amor: sujeto, receptor == $heroe, $encargosAsesinato not contains $amor))
+	then
+		Enojado enojado = new Enojado($heroe, $dios);
+		insert(enojado);
+		delete($favor);
+		
+		for(Object asesinado: $encargosAsesinato)
+		{
+			Ser ser = (Ser)asesinado;
+			insert(new Mata($heroe, ser));
+			modify(ser){setMuerto(true);}
+		}
+		System.out.println("A petición de " + $dios.toString() + ", " +
+			$heroe.toString() + " ha asesinado a toda su familia. Esto desemboca en el enfado de " + $heroe.toString());
+	
+end
+
+rule "heroe1 PuedeMatar heroe2 Y heroe1 quiere matar a heroe2 -> lo mata"
+	agenda-group "Generales"
+	salience 11
+	
+	when
+		$heroe1: Heroe(!muerto)
+		$heroe2: Heroe(!muerto)
+		PuedeMatar(sujeto == $heroe1, receptor == $heroe2)
+		QuiereMatar(sujeto == $heroe1, receptor == $heroe2)
+	then
+		modify($heroe2){setMuerto(true);}
+		Mata mata = new Mata($heroe1, $heroe2);
+		insert(mata);
+		System.out.println("Tras una intensa batalla entre " + 
+			$heroe1.toString() + " y " +
+			$heroe2.toString() + ", las Hermanas del Destino decidieron que el vencedor sería "
+			+ $heroe1.toString());
+	
+end
+
+rule "Si un Ser s1 quiere y puede matar a un Ser s2, entonces lo mata"
+	agenda-group "Generales"	
+	salience 10
+	
+	when
+		$ser: Ser(!muerto)
+		$otro: Ser(!muerto)
+		PuedeMatar(sujeto == $ser, receptor == $otro)
+		QuiereMatar(sujeto == $ser, receptor == $otro)
+	then
+		modify($otro){setMuerto(true);}
+		Mata mata = new Mata($ser, $otro);
+		insert(mata);
+		System.out.println(mata.toLegible());
+	
+end
+
+
+rule "Si un Ser s1 esta en la localizacion de un Ser s2, entonces lo localiza"
+	agenda-group "Generales"	
+	salience 20
+	
+	when
+		$ser: Ser()
+		$otro: Ser($otro != $ser)
+		(
+			Esta(sujeto == $ser, $loc: lugar)
+			and
+			Esta(sujeto == $otro, lugar == $loc)
+		)
+		not(Localiza(sujeto == $ser, receptor == $otro))
+	then
+		Localiza localiza = new Localiza($ser, $otro);
+		insert(localiza);
+
+end
+
+rule "Si un Ser quiere localizar a otro que tiene localizado, entonces deja de querer localizarlo"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$quiereLocalizar: QuiereLocalizar($uno: sujeto, $otro: receptor)
+		Localiza(sujeto == $uno, receptor == $otro)
+	then
+		delete($quiereLocalizar);
+
+end
+
+rule "Si un Ser quiere un objeto, pero lo posee, deja de quererlo"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$quiereObjeto: QuiereObjeto($uno: sujeto, $objeto: objeto)
+		Posee(sujeto == $uno, objeto == $objeto)
+	then
+		delete($quiereObjeto);
+
+end
+
+rule "Si un Ser tiene un Objeto que otro quiere, puede intercambiarlo por la localizacion de otro Ser"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser()
+		$otro: Ser()
+		(
+			Esta(sujeto == $ser, $loc: lugar) 
+			and 
+			Esta(sujeto == $otro, lugar == $loc)
+		) 
+		$posesion: Posee(sujeto == $ser, $obj: objeto)
+		$quiereObjeto: QuiereObjeto(sujeto == $otro, objeto == $obj)
+		Localiza(sujeto == $otro, $objetivo: receptor)
+		$quiereLocalizar: QuiereLocalizar(sujeto == $ser, receptor == $objetivo) 
+	then
+		delete($posesion);
+		Posee posee = new Posee($otro, $obj);
+		insert(posee);
+		delete($quiereObjeto);
+		Localiza localiza = new Localiza($ser, $objetivo);
+		insert(localiza);
+		delete($quiereLocalizar);
+		System.out.println($ser.toString() + " le da a " + $otro.toString() + " " +
+			$obj.toString() + " y le es otorgada la ubicacion de " + $objetivo.toString());
+			
+end
+
+rule "Si un Ser quiere matar, robar o liberar a otro Ser, entonces quiere localizarlo"
+	agenda-group "Generales"	
+	salience 20
+	
+	when
+		$ser: Ser()
+		$objetivo: Ser()
+		$quiere: Quiere(sujeto == $ser)
+		not(QuiereLocalizar(sujeto == $ser, receptor == $objetivo))
+		not Localiza(sujeto == $ser, receptor == $objetivo)
+		(
+			$quiereMatar: QuiereMatar($quiereMatar == $quiere, sujeto == $ser, receptor == $objetivo)
+			or
+			$quiereRobar: QuiereRobar($quiereRobar == $quiere, sujeto == $ser, receptor == $objetivo)
+			or
+			(
+				$quiereLiberar: QuiereLiberar($quiereLiberar == $quiere, sujeto == $ser, receptor == $objetivo)
+				and
+				Apresa(sujeto == $ser)
+			)		
+		)
+		Esta(sujeto == $objetivo)	// Tiene que ser localizable
+	then
+		QuiereLocalizar quiereLocalizar = new QuiereLocalizar($ser, $objetivo, $quiere);
+		insert(quiereLocalizar);
+		System.out.println(quiereLocalizar.toLegible());
+
+end
+
+rule "Si un Ser s1 quiere localizar a otro Ser s2 y un Ser s3 tiene localizado a s2, pero no localiza a s3, entonces s1 quiere localizar a s3"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser(!muerto)
+		$otro: Ser(!muerto, !($otro instanceof DiosMayor), !($otro instanceof Criatura))
+		$quiereLoc: QuiereLocalizar(sujeto == $ser, receptor == $otro)
+		Localiza($nuevoLoc: sujeto, receptor == $otro)
+		not(Localiza(sujeto == $ser, receptor == $nuevoLoc))
+		not(QuiereLocalizar(sujeto == $ser, receptor == $nuevoLoc))
+	then
+		QuiereLocalizar quiereLocalizar = new QuiereLocalizar($ser, $nuevoLoc, $quiereLoc);
+		insert(quiereLocalizar);
+
+end
+
+rule "Si un Ser s1 quiere localizar a otro Ser s2, y un Ser s3 localiza a s2, si s1 localiza a s3, entonces quiere ir a su localizacion"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser()
+		$otro: Ser()
+		Esta(sujeto == $otro, $loc: lugar)
+		Localiza(sujeto == $ser, receptor == $otro)
+		$quiereLoc: QuiereLocalizar(sujeto == $ser, $objetivo: receptor)
+		Localiza(sujeto == $otro, receptor == $objetivo)
+		not(QuiereRobar(sujeto == $ser, receptor == $otro))
+		Posee(sujeto == $otro)	// Que al menos tenga un objeto
+	then
+		QuiereRobar quiereRobar = new QuiereRobar($ser, $otro, $quiereLoc);
+		QuiereIr quiereIr = new QuiereIr($ser, $loc, quiereRobar);
+		insert(quiereRobar);
+		insert(quiereIr);
+
+end
+
+rule "Si un Heroe domina la invisibilidad y esta en la localizacion de un DiosMenor, puede robarle"
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		$heroe: Heroe(!muerto)
+		$invisibilidad: Capacidad(nombre == "Invisibilidad")
+		Domina(sujeto == $heroe, capacidad == $invisibilidad)
+		$diosMenor: DiosMenor(!muerto)
+		Esta(sujeto == $heroe, $loc: lugar) and Esta(sujeto == $diosMenor, lugar == $loc)
+		not(PuedeRobar(sujeto == $heroe, receptor == $diosMenor))
+	then
+		PuedeRobar puedeRobar = new PuedeRobar($heroe, $diosMenor);
+		insert(puedeRobar);
+		System.out.println(puedeRobar.toLegible());
+
+end
+
+rule "Si un Heroe domina la invisibilidad y esta en la localizacion de un Mortal, puede robarle"
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		$heroe: Heroe(!muerto)
+		$invisibilidad: Capacidad(nombre == "Invisibilidad")
+		Domina(sujeto == $heroe, capacidad == $invisibilidad)
+		$mortal: Mortal(!muerto)
+		not Domina(sujeto == $mortal, capacidad == $invisibilidad)
+		Esta(sujeto == $heroe, $loc: lugar) and Esta(sujeto == $mortal, lugar == $loc)
+		not(PuedeRobar(sujeto == $heroe, receptor == $mortal))
+	then
+		PuedeRobar puedeRobar = new PuedeRobar($heroe, $mortal);
+		insert(puedeRobar);
+
+end
+
+rule "Si un Ser s1 quiere robar a un Ser s2 y estan en la misma localizacion, pero no le puede robar, entonces quiere matarle"
+	agenda-group "Generales"
+	// Menos prioridad que la de poder robar, misma prioridad que la de robar
+	salience 10
+
+	when
+		$ser: Ser(!muerto)
+		$otro: Ser(!muerto)
+		$quiereRobar: QuiereRobar(sujeto == $ser, receptor == $otro, $porque: porque)
+		not $quiereLocalizar: QuiereLocalizar($porque == $quiereLocalizar)	// Si quiere robarle para localizar a alguien, no querra matarlo 
+		Esta(sujeto == $ser, $loc: lugar) and Esta(sujeto == $otro, lugar == $loc)
+		not(PuedeRobar(sujeto == $ser, receptor == $otro))
+	then
+		QuiereMatar quiereMatar = new QuiereMatar($ser, $otro, $porque);
+		insert(quiereMatar);
+		System.out.println($ser.toString() + " quería robar a " + $otro.toString() + ", pero, al no poder, decide que podría matarle");
+		
+end
+
+rule "Si un Ser quiere y puede robar a otro, entonces le roba"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser(!muerto)
+		$otro: Ser(!muerto)
+		$quiereRobar: QuiereRobar(sujeto == $ser, receptor == $otro)
+		PuedeRobar(sujeto == $ser, receptor == $otro)
+		$posesionesRobado: List() from
+			accumulate
+			(
+				$posee: Posee(sujeto == $otro);
+				collectList($posee)
+			)
+		$objetosRobado: List() from
+			accumulate
+			(
+				Posee(sujeto == $otro, $obj: objeto);
+				collectList($obj)
+			)
+	then
+		delete($quiereRobar);
+		for(Object o: $posesionesRobado) delete(o);
+		System.out.println($ser.toString() + " ha podido robarle a " + $otro.toString() + ", consiguiendo así...");
+		for(Object o: $objetosRobado) 
+		{
+			insert(new Posee($ser, (Objeto)o));
+			insert(new QuiereObjeto($otro, (Objeto)o));
+			System.out.println("\t" + o.toString());
+		}
+end
+
+
+rule "Si un Ser quiere una capacidad que domina un objeto que posee una Criatura, entonces quiere matar a dicha criatura"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser()
+		$criatura: Criatura()
+		$quiereCap: QuiereCapacidad(sujeto == $ser, $cap: capacidad)
+		Posee(sujeto == $criatura, $obj: objeto)
+		Domina(objeto == $obj, capacidad == $cap)
+	then
+		QuiereMatar quiereMatar = new QuiereMatar($ser, $criatura, $quiereCap);
+		insert(quiereMatar);
+		System.out.println("Para conseguir la capacidad " + $cap.toString() + ", " + $ser.toString() + 
+			" decide matar a " + $criatura.toString());
+		
+end
+
+rule "Si un Ser quiere un cierto objeto y un Dios que le favorece lo tiene, se lo da"
+	agenda-group "Generales"	
+	salience 20
+	
+	when
+		$ser: Ser(!muerto)
+		$dios: DiosMayor(!muerto)
+		QuiereObjeto(sujeto == $ser, $obj: objeto)
+		$posesionDios: Posee(sujeto == $dios, objeto == $obj)
+	then
+		delete($posesionDios);
+		Posee posee = new Posee($ser, $obj);
+		insert(posee);
+		System.out.println("Al codiciar " + $ser.toString() + " " + $obj.toString() +
+			", " + $dios.toString() + " se lo entrega");
+		
+end
+
+rule "Si un Ser quiere un objeto y un Mortal al que localiza lo posee, entonces quiere robarle"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser(!muerto)
+		$otro: Mortal(!muerto, $otro != $ser)
+		Localiza(sujeto == $ser, receptor == $otro)
+		Posee(sujeto == $otro, $obj: objeto)
+		$quiereObjeto: QuiereObjeto(sujeto == $ser, objeto == $obj)
+		not(QuiereRobar(sujeto == $ser, receptor == $otro))
+		not(QuiereMatar(sujeto == $ser, receptor == $otro))
+	then
+		QuiereRobar quiereRobar = new QuiereRobar($ser, $otro, $quiereObjeto);
+		insert(quiereRobar);
+		System.out.println($ser.toString() + " es consciente de que la manera de conseguir " +
+			$obj.toString() + " es robando a " + $otro.toString() + ", a no ser que este se lo de...");
+	
+end
+
+// Se reduce a heroes porque son los protagonistas de nuestros mitos
+rule "Si un Heroe puede y quiere ir a alguna localizacion, entonces va"
+	agenda-group "Generales"
+	salience 3
+	
+    when
+   		$s: Heroe(!muerto)
+   		PuedeIr(sujeto == $s, $lugar: lugar )
+   		QuiereIr(sujeto == $s, lugar == $lugar, porque!=null, $razon: porque)
+   		
+   		// Otra condicion: no esta en el laberinto (no se puede salir)
+   		not(
+   			$laberinto: Localizacion(nombre == "LaberintoCreta")
+   			and
+   			Esta(sujeto == $s, lugar == $laberinto)	
+   		)
+   		$locActual: Esta(sujeto == $s)
+   		
+   		// No puede estar apresado
+   		not Apresa(receptor == $s) 	    
+	then
+		delete($locActual);
+		Esta esta = new Esta($s, $lugar);
+		insert(esta);
+		System.out.println($s.toString() + " se va a " + $lugar.toString()+" porque "+$razon.toLegible());
+	
+end
+
+rule "Si un Heroe puede y quiere ir a alguna localizacion sin una razon en especifico, entonces va"
+	agenda-group "Generales"
+	salience 3
+	
+    when
+   		$s: Heroe(!muerto)
+   		PuedeIr(sujeto == $s, $lugar: lugar)
+   		QuiereIr(sujeto == $s, lugar == $lugar, porque==null)
+   		
+   		// Otra condicion: no esta en el laberinto (no se puede salir)
+   		not(
+   			$laberinto: Localizacion(nombre == "LaberintoCreta")
+   			and
+   			Esta(sujeto == $s, lugar == $laberinto)	
+   		)
+   		$locActual: Esta(sujeto == $s)
+   		
+   		// No puede estar apresado
+   		not Apresa(receptor == $s) 	    
+	then
+		delete($locActual);
+		Esta esta = new Esta($s, $lugar);
+		insert(esta);
+		System.out.println($s.toString() + " se va a " + $lugar.toString());
+	
+end
+
+rule "Si un Ser domina alguna de las capacidades necesarias para ir a un lugar (que no sea la salida del laberinto), entonces puede ir"
+	agenda-group "Generales"
+	salience 40
+	
+	when
+		$s: Ser(!muerto)
+		$lugar: Localizacion(nombre != "SalidaLaberinto")
+		Conoce(sujeto == $s, $lugar == lugar)
+		NecesarioParaIr(lugar == $lugar, $cap: capacidad)
+		Domina(sujeto == $s, capacidad == $cap)
+		not(PuedeIr(sujeto == $s, lugar == $lugar))
+	then
+		PuedeIr puedeIr = new PuedeIr($s, $lugar);
+		insert(puedeIr);
+				
+end
+
+rule "Si un Ser esta en el laberinto de Creta y domina alguna capacidad necesaria, puede ir a la salida del laberinto"
+	agenda-group "Generales"
+	salience 40
+	
+	when
+		$s: Ser(!muerto)
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		Esta(sujeto == $s, lugar == $laberinto)
+		NecesarioParaIr(lugar == $salida, $cap: capacidad)
+		Domina(sujeto == $s, capacidad == $cap)
+		not(PuedeIr(sujeto == $s, lugar == $salida))
+	then
+		PuedeIr puedeIr = new PuedeIr($s, $salida);
+		insert(puedeIr);
+		System.out.println($s.toString() + " tiene lo necesario para salir del laberinto");
+				
+end
+
+
+rule "Si un Ser quiere matar a otro, pero el ultimo esta muerto, ya no querra matarlo"
+	agenda-group "Generales"	
+	salience 1000
+	
+	when
+		$ser: Ser()
+		$otro: Ser(muerto)
+		$deseoMatar: QuiereMatar(sujeto == $ser, receptor == $otro)
+	then
+		delete($deseoMatar);		
+		
+end
+
+rule "Si un Ser quiere liberar a otro, pero a este ya lo han liberado, entonces no lo quiere liberar"
+	agenda-group "Generales"	
+	salience 1000
+	
+	when
+		$ser: Ser()
+		$deseoLiberar: QuiereLiberar(sujeto == $ser, $otro: receptor)
+		Libera(receptor == $otro)
+	then
+		delete($deseoLiberar);
+
+end
+
+rule "Si un Ser quiere liberar a otro, que esta apresado por un captor, entonces quiere matar al captor"
+	agenda-group "Generales"	
+	salience 10
+
+	when
+		$ser: Ser(!muerto)
+		$quiereLiberar: QuiereLiberar(sujeto == $ser, $otro: receptor)
+		Apresa($captor: sujeto, receptor == $otro)
+	then
+		QuiereMatar quiereMatar = new QuiereMatar($ser, $captor, $quiereLiberar);
+		insert(quiereMatar);
+		System.out.println("Para liberar a " + $otro.toString() + ", " + $ser.toString() + " decide matar a " + $captor.toString());
+
+end
+
+// ************************************************************** Reglas Pereseo y Andromeda **************************************************** //
+
+rule "Si Poseidon se enoja con Casiopea, entonces libera una Criatura Marina para que destruya su reino"
+	agenda-group "Generales"	
+	salience 10
+	
+    when
+        $pos: DiosMayor(nombre == "Poseidon", !muerto)
+        $casiopea: Mortal(nombre == "Casiopea", !muerto)
+        $enojadoPos: Enojado(sujeto == $pos, receptor == $casiopea)
+        $criaturaMarina: CriaturaMitologica(tipo == TipoCriatura.MARINA, !muerto)
+        $apres: Apresa(sujeto == $pos, receptor == $criaturaMarina)
+
+        not(
+            $otraCriatura: CriaturaMitologica(!muerto, tipo == TipoCriatura.MARINA)
+            and
+            Libera(sujeto == $pos, receptor == $otraCriatura)
+        )
+    then
+        delete($apres);
+        Libera libera = new Libera($pos, $criaturaMarina);
+        insert(libera);
+		System.out.println($enojadoPos.toLegible() + ", por lo que " + libera.toLegible());
+		 
+end
+
+rule "Si Poseidon ha liberado una criatura marina y esta enojado con Casiopea, dicha criatura marina apresa a su hijo"
+	agenda-group "Generales"	
+	salience 10
+	
+	when
+		$pos: DiosMayor(nombre == "Poseidon", !muerto)
+		$criatura: CriaturaMitologica(tipo == TipoCriatura.MARINA, !muerto)
+		Libera(sujeto == $pos, receptor == $criatura)
+        $casiopea: Mortal(nombre == "Casiopea", !muerto)
+        $enojo: Enojado(sujeto == $pos, receptor == $casiopea)
+        $hijo: Ser(!muerto) and Padre(sujeto == $casiopea, receptor == $hijo)
+        not(Apresa(receptor == $hijo))
+	then
+		Apresa apresa = new Apresa($criatura, $hijo);
+		insert(apresa);
+		System.out.println($enojo.toLegible() + ", por lo que " + apresa.toLegible());
+		
+end
+
+rule "Si un Heroe mata a Medusa, ve a Andromeda apresada y se enamora de ella"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$heroe: Heroe(!muerto)
+		$medusa: CriaturaMitologica(nombre == "Medusa", muerto)
+		Mata(sujeto == $heroe, receptor == $medusa)
+		$andromeda: Mortal(nombre == "Andromeda")
+		Apresa(receptor == $andromeda)
+		not(Enamora(sujeto == $andromeda, receptor == $heroe))
+	then
+		Localiza localiza = new Localiza($heroe, $andromeda);
+		insert(localiza);
+		Enamora enamora = new Enamora($andromeda, $heroe);
+		insert(enamora);
+		System.out.println("Una vez " + $heroe.toString() + " había derrotado a Medusa, vi, a lo lejos, a Andromeda apresada, de quien se enamoró");
+
+end
+
+rule "Si Andromeda esta apresada y un Heroe esta enamorado de Andromeda, este quiere liberarla"
+	agenda-group "Generales"	
+	salience 10
+	
+	when
+		$andromeda: Mortal(nombre == "Andromeda")
+		$heroe: Heroe(!muerto)
+		Enamora(sujeto == $andromeda, receptor == $heroe)
+		Apresa($alguien: sujeto, receptor == $andromeda)
+		not(
+			$h: Heroe($heroe != $h)
+			and
+			QuiereLiberar(sujeto == $h, receptor == $andromeda)
+		)
+	then
+		QuiereLiberar quiereLiberar = new QuiereLiberar($heroe, $andromeda);
+		insert(quiereLiberar);
+		System.out.println(quiereLiberar.toLegible());
+
+end
+
+rule "Si un Ser posee la Cabeza de Medusa pero no domina la capacidad Contenedor, muere"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser(nombre != "Medusa")
+		$contenedor: Capacidad(nombre == "Contenedor")
+		$cabezaMedusa: ObjetoMitologico(nombre == "CabezaMedusa")
+		Posee(sujeto == $ser, objeto == $cabezaMedusa)
+		not(Domina(sujeto == $ser, capacidad == $contenedor))		
+	then
+		modify($ser){setMuerto(true);}
+		System.out.println("La Cabeza de Medusa es corrosiva, por lo que " + $ser.toString() + " ha muerto");
+
+end
+
+rule "Si existe el escudo de Bronce y un Ser quiere la capacidad reflectante y tiene el favor de Hefesto, entonces quiere el Escudo de Bronce"
+
+    salience 100
+    agenda-group "Generales"
+
+    when
+        $ser: Ser(!muerto)
+        $reflectante: Capacidad(nombre == "Reflectante")
+        QuiereCapacidad(sujeto == $ser, capacidad == $reflectante)
+        $escudoBronce: Objeto(nombre == "EscudoBronce")
+        not Posee(sujeto == $ser, objeto == $escudoBronce)
+        $hefesto: DiosMayor(nombre == "Hefesto", !muerto)
+        Favorece(sujeto == $hefesto, receptor == $ser) 
+    then
+        QuiereObjeto quiereObjeto = new QuiereObjeto($ser, $escudoBronce);
+        insert(quiereObjeto);
+
+end
+
+rule "Si un Ser tiene el Escudo de Bronce y le favorece Hefesto, Hefesto lo pule"
+
+    salience 1000
+    agenda-group "Generales"
+
+    when
+        $ser: Ser(!muerto)
+        $reflectante: Capacidad(nombre == "Reflectante")
+        QuiereCapacidad(sujeto == $ser, capacidad == $reflectante)
+        $escudoBronce: Objeto(nombre == "EscudoBronce")
+        $posesion: Posee(sujeto == $ser, objeto == $escudoBronce)
+        $hefesto: DiosMayor(nombre == "Hefesto", !muerto)
+        Favorece(sujeto == $hefesto, receptor == $ser) 
+    then
+    	delete($posesion);
+        delete($escudoBronce);
+        ObjetoMitologico escudoEspejo = new ObjetoMitologico("EscudoEspejo");
+        insert(escudoEspejo);
+        insert(new Domina(escudoEspejo, $reflectante));
+        insert(new Posee($ser, escudoEspejo));
+        System.out.println("Hefesto ha pulido el Escudo de Bronce para " + $ser.toString() +
+            ", dandole asi la capacidad Reflectante y convirtiendolo en el Escudo Espejo");
+
+end
+
+// ********************************************************************************************************************************************** //
+
+// ************************************************************** Reglas Minotauro ************************************************************** // 
+
+rule "Si Minos quiere la Corona de Creta, entonces Poseidon Favorece a Minos"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$minos: Semidios(nombre == "Minos", !muerto)
+		$creta: Localizacion(nombre == "Creta")
+		Esta(sujeto == $minos, lugar == $creta)
+		$corona: Objeto(nombre == "CoronaCreta")
+		QuiereObjeto(sujeto == $minos, objeto == $corona)
+		$poseidon: DiosMayor(nombre == "Poseidon", !muerto)
+	then
+		Favorece favorece = new Favorece($poseidon, $minos);
+		insert(favorece);
+		System.out.println("Minos le pide ayuda a Poseidon para convertirse en el Rey de Creta");
+
+end
+
+rule "Si Poseidon favorece a Minos Y Minos tiene la Corona de Creta, entonces Poseidon le entrega el Toro Blanco para que lo mate" 
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$minos: Semidios(nombre == "Minos", !muerto)
+		Esta(sujeto == $minos, $lugar: lugar)
+		$poseidon: DiosMayor(nombre == "Poseidon", !muerto)
+		$corona: Objeto(nombre == "CoronaCreta")
+		Posee(sujeto == $minos, objeto == $corona)
+		not(
+			$toro: CriaturaNormal(nombre == "ToroCreta")
+			and
+			Doma(sujeto == $minos, receptor == $toro)
+		)
+	then
+		CriaturaNormal toroCreta = new CriaturaNormal("ToroCreta", TipoCriatura.TERRESTRE, $lugar);
+		Esta esta = new Esta(toroCreta, $lugar);
+		insert(toroCreta);
+		insert(esta);
+		Doma doma = new Doma($minos, toroCreta);
+		insert(doma);
+		System.out.println("Poseidon le entrega a Minos un toro blanco para que este lo mate. Sin embargo, la belleza del toro hizo que Minos quisiera quedarse con el");
+				
+end
+
+rule "Si Minos tiene domado el Toro de Creta, Poseidon se enfada con Minos por no cumplir el sacrificio"
+	agenda-group "Generales"	
+	salience 5
+	
+	when
+		$minos: Semidios(nombre == "Minos", !muerto)
+		$poseidon: DiosMayor(nombre == "Poseidon")
+		$toroCreta: CriaturaNormal(nombre == "ToroCreta")
+		$domaMinosToro: Doma(sujeto == $minos, receptor == $toroCreta)
+	then
+		Enojado enojoPoseMinos = new Enojado($poseidon, $minos);
+		insert(enojoPoseMinos);
+		System.out.println("Ante el enojo de Poseidon al descubrir que Minos no cumplió con el sacrificio, hizo que Pasifae, esposa de Minos,"
+			+ "se enamorase del Toro Blanco como venganza");
+end
+
+rule "Si Poseidon se enfada con Minos y Minos tiene domado al Toro de Creta, Pasifae se enamora del Toro"
+	agenda-group "Generales"	
+	salience 5
+	
+	when
+		$poseidon: DiosMayor(nombre == "Poseidon")
+		$minos: Semidios(nombre == "Minos")
+		$enojoPosMinos: Enojado(sujeto == $poseidon, receptor == $minos)
+		$toroDeCreta: CriaturaNormal(nombre == "ToroCreta")
+		$domado: Doma(sujeto == $minos, receptor == $toroDeCreta)
+		$pasifae: Semidios(nombre == "Pasifae", !muerto)
+		Esta(sujeto == $pasifae, $loc: lugar) and Esta(sujeto == $toroDeCreta, lugar == $loc) 
+	then
+		Enamora amorPasifaeToro = new Enamora($toroDeCreta, $pasifae);
+		insert(amorPasifaeToro);
+		System.out.println($enojoPosMinos.toLegible() + " y " + $domado.toLegible() + ", por lo que " +
+			amorPasifaeToro.toLegible());
+			
+end
+
+rule "Si un Heroe quiere matar a alguien por encargo de un Dios, pero no conoce la localizacion, el Dios, si la conoce, se la proporciona"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$dios: DiosMayor(!muerto)
+		$heroe: Heroe(!muerto)
+		$humano: Humano(!muerto)
+		$quiereMatarDios: QuiereMatar(sujeto == $dios, receptor == $humano, porque == null)
+		QuiereMatar(sujeto == $heroe, receptor == $humano, porque == $quiereMatarDios)
+		Favorece(sujeto == $dios, receptor == $heroe)
+		not Localiza(sujeto == $heroe, receptor == $humano)
+		Localiza(sujeto == $dios, receptor == $humano)
+	then
+		Localiza localiza = new Localiza($heroe, $humano);
+		insert(localiza);
+		System.out.println($dios.toString() + " le da la localizacion de " + $humano.toString() + " a " + $heroe.toString() +
+			" para que este lo mate");
+
+end
+
+rule "Si un Dios favorece a un Heroe, y dicho Dios quiere matar a un Humano, el Heroe quiere matarlo"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$dios: DiosMayor(!muerto)
+		$humano: Humano(!muerto)
+		$quiereMatarDios: QuiereMatar(sujeto == $dios, receptor == $humano, porque == null)
+		$heroe: Heroe(!muerto)
+		Favorece(sujeto == $dios, receptor == $heroe)
+		not QuiereMatar(sujeto == $heroe, receptor == $humano)
+	then
+		QuiereMatar quiereMatar = new QuiereMatar($heroe, $humano, $quiereMatarDios);
+		insert(quiereMatar);
+
+end
+
+rule "Si Poseidon favorece a Minos y este quiere matar al Rey de Creta, lo hara por el"
+    agenda-group "Generales"
+    salience 10
+
+    when
+        $minos: Semidios(nombre == "Minos", !muerto)
+        $poseidon: DiosMayor(nombre == "Poseidon", !muerto)
+        Favorece(sujeto == $poseidon, receptor == $minos)
+        $reyCreta: Humano(nombre == "ReyCreta", !muerto)
+        QuiereMatar(sujeto == $minos, receptor == $reyCreta)
+        not QuiereMatar(sujeto == $poseidon, receptor == $reyCreta)    // Esto sera otro caso
+    then
+        Mata mata = new Mata($poseidon, $reyCreta);
+        modify($reyCreta){setMuerto(true);}
+        insert(mata);
+        System.out.println($poseidon.toString() + " ofrece su ayuda a " + $minos.toString() + " para derrotar a " +
+            $reyCreta.toString());
+
+end
+
+rule "Si Minos tiene favor de Poseidon, entonces doma al Toro de Creta"
+	agenda-group "Generales"	
+	salience 5
+	
+	when
+		$minos: Semidios(nombre == "Minos", !muerto)
+		$poseidon: DiosMayor(nombre == "Poseidon")
+		$toroCreta: CriaturaNormal(nombre == "ToroCreta")
+		$favorece: Favorece(sujeto == $poseidon, receptor == $minos)
+		not(Doma(receptor == $toroCreta))
+	then
+		Doma doma = new Doma($minos, $toroCreta);
+		insert(doma);
+		System.out.println($favorece.toLegible() + ", por lo que " + doma.toLegible());
+		
+end
+
+rule "Si Pasifae se enamora del Toro de Creta, nace el Minotauro"
+	agenda-group "Generales"	
+	salience 5
+	
+	when
+		$pasifae: Semidios(nombre == "Pasifae", !muerto)
+		Esta(sujeto == $pasifae, $lugar: lugar)
+		$toroCreta: CriaturaNormal(nombre == "ToroCreta", !muerto)
+		$enamorada: Enamora(sujeto == $toroCreta, receptor == $pasifae)
+		$letal: Capacidad(nombre == "Letal")
+		not(CriaturaMitologica(nombre == "Minotauro"))
+	then
+		CriaturaMitologica minotauro = new CriaturaMitologica("Minotauro", TipoCriatura.TERRESTRE);
+		ObjetoMitologico cuernoMinotauro = new ObjetoMitologico("CuernoMinotauro");
+		Posee posMinotCuerno = new Posee(minotauro, cuernoMinotauro);
+		Debil debilMinot = new Debil(minotauro, $letal);
+		Debil debilMinotauroReflectante = new Debil(minotauro, new Capacidad("Reflectante"));
+		insert(minotauro);
+		insert(cuernoMinotauro);
+		insert(posMinotCuerno);
+		insert(debilMinot);
+		insert(debilMinotauroReflectante);
+		System.out.println("Del amor entre Pasifae y el Toro surgió una criatura, mitad hombre y mitad toro, grotesca y fruto del enojo de un Dios."
+		+ " A esta criatura se le conocio como Minotauro: el Toro de Minos");
+		
+end
+
+rule "Minos localiza al Minotauro (lo ve por primera vez), entonces manda a Dedalo construir el laberinto de Creta"
+	agenda-group "Generales"
+	salience 20
+	
+	when
+		$minos: Semidios(nombre == "Minos", !muerto)
+		$minotauro: CriaturaMitologica(nombre == "Minotauro", !muerto)
+		$dedalo: Humano(nombre == "Dedalo", !muerto)
+		not Localizacion(nombre == "LaberintoCreta")
+	then
+		Localizacion laberintoDelMinotauro = new Localizacion("LaberintoCreta");
+		insert(laberintoDelMinotauro);
+		Localizacion salidaLaberinto = new Localizacion("SalidaLaberinto");
+		insert(salidaLaberinto);
+		NecesarioParaIr necesario = new NecesarioParaIr(salidaLaberinto, new Capacidad("Imperdible"));
+		insert(necesario);
+		NecesarioParaIr necesario2 = new NecesarioParaIr(salidaLaberinto, new Capacidad("Vuelo"));
+		insert(necesario2);
+		System.out.println("Cuando Minos vió a la aberrante criatura, decidió encomendarle a Dedalo, un famoso arquitecto, la construcción"
+			+ " de un laberinto del que nadie pudiera salir, de forma que pudiera esconder ahí al monstruo");
+		
+end
+
+rule "Si esta construido el Laberinto de Creta, entonces Minos encierra al Minotauro en el"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$minos: Semidios(nombre == "Minos", !muerto)
+		$minotauro: CriaturaMitologica(nombre == "Minotauro", !muerto)
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		not Esta(sujeto == $minotauro) 	// No esta en ningun lado
+	then
+		Esta esta = new Esta($minotauro, $laberinto);
+		insert(esta);
+		System.out.println("Una vez construido el laberinto, Minos trasladó al Minotauro a este para dejar atrás su vergüenza");
+end
+
+// Casos particulares del Mito
+
+rule "Si un Ser quiere matar al Minotauro, entonces quiere ir a Creta"
+	agenda-group "Generales"
+	salience 40
+	
+	when
+		$ser: Ser(!muerto)
+		$minotauro: CriaturaMitologica(nombre == "Minotauro", !muerto)
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		Esta(sujeto == $minotauro, lugar == $laberinto)
+		QuiereLocalizar(sujeto == $ser, receptor == $minotauro)
+		$creta: Localizacion(nombre == "Creta")
+	then
+		QuiereIr quiereIr = new QuiereIr($ser, $creta);
+		insert(quiereIr);
+		System.out.println("Para matar al Minotauro, " + $ser.toString() + " ha de viajar a la isla de Creta");	
+
+end
+
+rule "Si un heroe tiene invisibilidad y conoce la localizacion de Ariadna, esta se enamora del heroe"
+	agenda-group "Generales"	
+	salience 30	// Mas prioridad que la de robar (porque le puede robar)
+	
+	when
+		$heroe: Heroe(!muerto)
+		
+		$invisibilidad: Capacidad(nombre == "Invisibilidad")
+		Domina(sujeto == $heroe, capacidad == $invisibilidad)
+
+		$ariadna: Mortal(nombre == "Ariadna", !muerto)
+		Esta(sujeto == $ariadna, $lugar: lugar)
+		Esta(sujeto == $heroe, lugar == $lugar)
+		not(Enamora(sujeto == $heroe, receptor == $ariadna))	// No se va a enamorar dos veces
+	then
+		Enamora enamAriadnaHeroe = new Enamora($heroe, $ariadna);
+		insert(enamAriadnaHeroe);
+		System.out.println($heroe.toString() + ", usando la invisibilidad, espia a Ariadna, aprendiendo sus gustos. "
+			+ "De esta forma, la princesa se enamoró de el");
+end
+
+rule "Si Ariadna enamorada de un Heroe, le da sus objetos como muestra de su amor"
+	agenda-group "Generales"
+	salience 40
+	
+	when
+		$ariadna: Mortal(nombre == "Ariadna", !muerto)
+		$heroe: Heroe(!muerto)
+		Enamora(sujeto == $heroe, receptor == $ariadna)
+		$posesionAri: Posee(sujeto == $ariadna, $obj: objeto)
+	then
+		delete($posesionAri);
+		Posee posee = new Posee($heroe, $obj);
+		insert(posee);
+		System.out.println("Debido al enamoramiento de Ariadna por " +
+			$heroe.toString() + ", esta le hace entrega de " + $obj.toString()); 
+
+end
+
+rule "Si un Ser quiere matar al Minotauro y esta junto a Minos, este le da la localizacion de la Criatura"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser(!muerto)
+		$minotauro: CriaturaMitologica(nombre == "Minotauro", !muerto)
+		QuiereMatar(sujeto == $ser, receptor == $minotauro)
+		$minos: Semidios(nombre == "Minos", !muerto)
+		Esta(sujeto == $ser, $lugar: lugar)
+		Esta(sujeto == $minos, lugar == $lugar)
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+	then
+		Conoce conoce = new Conoce($ser, $laberinto);
+		insert(conoce);
+		QuiereIr quiereIr = new QuiereIr($ser, $laberinto);
+		insert(quiereIr);
+		System.out.println($ser.toString() + " ha acudido al Rey Minos para poder enfrentarse al Minotauro, por lo que este le dice"
+			+ " dónde debe ir para encontrarlo");
+
+end
+
+rule "Todo Ser que este en el Laberinto de Creta quiere ir a la salida"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser(nombre != "Minotauro", !muerto)
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		$minotauro: CriaturaMitologica(nombre == "Minotauro", muerto) 
+		Esta(sujeto == $ser, lugar == $laberinto)
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+	then
+		Conoce conoce = new Conoce($ser, $salida);
+		insert(conoce);
+		QuiereIr quiereIr = new QuiereIr($ser, $salida);
+		insert(quiereIr);
+		System.out.println($ser.toString() + " quiere salir del laberinto");
+
+end
+
+
+rule "Si un Ser no esta en el laberinto, no puede ir a la salida"
+	agenda-group "Generales"
+	salience 1000
+	
+	when
+		$ser: Ser()
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		not Esta(sujeto == $ser, lugar == $laberinto)
+		$puedeIr: PuedeIr(sujeto == $ser, lugar == $salida)
+	then
+		delete($puedeIr);
+
+end
+
+rule "Si un Ser esta en el laberinto, puede ir a la salida, pero hay alguien mas apresado por Minos, ayuda al otro para que pueda ir a la salida y ya no esta apresado por Minos"
+	agenda-group "Generales"
+	salience 12
+	
+	when
+		$ser: Ser(!muerto, nombre not in ("Icaro", "Dedalo"))
+		$otro: Ser(!muerto, nombre not in ("Icaro", "Dedalo"))
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		$estaSer: Esta(sujeto == $ser, lugar == $laberinto)
+		$estaOtro: Esta(sujeto == $otro, lugar == $laberinto)
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+		PuedeIr(sujeto == $ser, lugar == $salida)
+		not(PuedeIr(sujeto == $otro, lugar == $salida))
+		$minos: Semidios(nombre == "Minos")
+		$apresadoPorMinos: Apresa(sujeto == $minos, receptor == $otro)
+	then
+		delete($apresadoPorMinos);
+		Libera libera = new Libera($ser, $otro);
+		insert(libera);
+		PuedeIr puedeIr = new PuedeIr($otro, $salida);
+		insert(puedeIr);
+		System.out.println("Por estar con " + $ser.toString() + ", " + $otro.toString() + " puede salir del laberinto"); 
+	
+end
+
+rule "Si un Ser esta en el Laberinto y puede ir la salida, pero alguien mas que esta dentro no, le ayuda a para que pueda ir a la salida"
+	agenda-group "Generales"
+	salience 11
+	
+	when
+		$ser: Ser(!muerto, nombre not in ("Icaro", "Dedalo"))
+		$otro: Ser(!muerto, nombre not in ("Icaro", "Dedalo"))
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		$estaSer: Esta(sujeto == $ser, lugar == $laberinto)
+		$estaOtro: Esta(sujeto == $otro, lugar == $laberinto)
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+		PuedeIr(sujeto == $ser, lugar == $salida)
+		not(PuedeIr(sujeto == $otro, lugar == $salida))
+	then
+		Libera libera = new Libera($ser, $otro);
+		insert(libera);
+		PuedeIr puedeIr = new PuedeIr($otro, $salida);
+		insert(puedeIr);
+		System.out.println("Por estar con " + $ser.toString() + ", " + $otro.toString() + " puede salir del laberinto"); 
+	
+end
+
+rule "Si un Ser esta en el laberinto y puede ir a la salida, va"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$ser: Ser(!muerto, nombre not in ("Icaro", "Dedalo"))
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		$esta: Esta(sujeto == $ser, lugar == $laberinto)
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+		PuedeIr(sujeto == $ser, lugar == $salida)
+		QuiereIr(sujeto == $ser, lugar == $salida)
+	then
+		delete($esta);
+		Esta esta = new Esta($ser, $salida);
+		insert(esta);
+		System.out.println($ser.toString() + " ha conseguido salir del laberinto");
+	
+end
+
+rule "Si Icaro puede volar y quiere ir a la salida del Laberinto, muere al acercarse mucho al Sol"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$icaro: Humano(nombre == "Icaro", !muerto)
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+		QuiereIr(sujeto == $icaro, lugar == $salida)
+		$vuelo: Capacidad(nombre == "Vuelo")
+		Domina(sujeto == $icaro, capacidad == $vuelo)
+		$minos: Semidios(nombre == "Minos", !muerto)
+		Apresa(sujeto == $minos, receptor == $icaro)
+	then
+		modify($icaro){setMuerto(true);}
+		System.out.println("Icaro ha muerto al volar muy cerca del sol");
+end
+
+rule "Si un Ser ha estado en el Laberinto, pero ya no, Minos se enfada con Dedalo e Icaro"
+	agenda-group "Generales"
+	salience 10
+	
+	when
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		HaEstado($ser: sujeto, lugar == $laberinto)
+		not Esta(sujeto == $ser, lugar == $laberinto)
+		$icaro: Humano(nombre == "Icaro", !muerto)
+		$dedalo: Humano(nombre == "Dedalo", !muerto)
+		$minos: Semidios(nombre == "Minos", !muerto)
+		not Enojado(sujeto == $minos, receptor in ($icaro, $dedalo))
+	then
+		System.out.println("Al haber escapado alguien del laberinto que prometieron inescapable a Minos, este se enoja con Icaro y Dedalo, haciendo que los encierren en su propia creación");
+		Enojado enojoDedalo = new Enojado($minos, $dedalo);
+		Enojado enojoIcaro = new Enojado($minos, $icaro);
+		insert(enojoDedalo);
+		insert(enojoIcaro);
+		
+end
+
+rule "Si Minos esta enojado con alguien, lo encierra en el laberinto"
+	agenda-group "Generales"
+	salience 30
+	
+	when
+		$minos: Semidios(nombre == "Minos", !muerto)
+		Enojado(sujeto == $minos, $ser: receptor)
+		not(Apresa(receptor == $ser))
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		$estaAhora: Esta(sujeto == $ser, lugar != $laberinto)
+		not(HaEstado(sujeto == $ser, lugar == $laberinto))
+	then
+		Apresa apresa = new Apresa($minos, $ser);
+		insert(apresa);
+		delete($estaAhora);
+		Esta estaAhora = new Esta($ser, $laberinto);
+		insert(estaAhora);
+		System.out.println("Minos ha encerrado a " + $ser.toString() + " en el laberinto");
+		
+end
+
+rule "Un Ser que esta en la salida del Laberinto y apresado por Minos deja de estar apresado por este y vuelve a Creta"
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+		$esta: Esta($ser: sujeto, lugar == $salida)
+		$creta: Localizacion(nombre == "Creta")
+		$minos: Semidios(nombre == "Minos")
+		$apresado: Apresa(sujeto == $minos, receptor == $ser)
+	then
+		delete($apresado);
+		delete($esta);
+		Esta esta = new Esta($ser, $creta);
+		insert(esta);
+		System.out.println($ser.toString() + " ha vuelto a Creta");
+		
+end
+
+rule "Si un Ser esta en la salida del laberinto, vuelve a Creta"
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		$salida: Localizacion(nombre == "SalidaLaberinto")
+		$esta: Esta($ser: sujeto, lugar == $salida)
+		$creta: Localizacion(nombre == "Creta")
+		$minos: Semidios(nombre == "Minos")
+		not(Apresa(sujeto == $minos, receptor == $ser))
+	then
+		delete($esta);
+		Esta esta = new Esta($ser, $creta);
+		insert(esta);
+		System.out.println($ser.toString() + " ha vuelto a Creta");
+		
+end
+
+rule "Si Dedalo esta atrapado por Minos y el Minotauro ha muerto, encuentra cera de abejas y plumas de ave"
+	agenda-group "Generales"	
+	salience 5
+	
+	when	
+		$dedalo: Humano(nombre == "Dedalo", !muerto)
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		$minos: Semidios(nombre == "Minos")
+		Apresa(sujeto == $minos, receptor == $dedalo)
+		Esta(sujeto == $dedalo, lugar == $laberinto)
+		not(ObjetoNormal(nombre == "CeraAbejas") and ObjetoNormal(nombre == "PlumasAve"))
+	then
+		ObjetoNormal ceraAbejas = new ObjetoNormal("CeraAbejas");
+		ObjetoNormal plumasAve = new ObjetoNormal("PlumasAve");
+		Posee dedaloCeraAbejas = new Posee($dedalo, ceraAbejas);
+		Posee dedaloPlumasAve = new Posee($dedalo, plumasAve);
+		insert(ceraAbejas);
+		insert(plumasAve);
+		insert(dedaloCeraAbejas);
+		insert(dedaloPlumasAve);
+		System.out.println($dedalo.toString() + " encuentra en el laberinto " +
+			ceraAbejas.toString() + " y " + plumasAve.toString());
+			
+end
+
+rule "Si Dedalo tiene cera y plumas e Icaro esta atrapado, crea unas alas para que puedan salir"
+	agenda-group "Generales"
+	salience 5
+	
+	when
+		$cera: ObjetoNormal(nombre == "CeraAbejas")
+		$plumas: ObjetoNormal(nombre == "PlumasAve")
+		$laberinto: Localizacion(nombre == "LaberintoCreta")
+		$dedalo: Humano(nombre == "Dedalo")
+		$icaro: Humano(nombre == "Icaro")
+		$minos: Semidios(nombre == "Minos")
+		$vuelo: Capacidad(nombre == "Vuelo")
+		Apresa(sujeto == $minos, receptor == $dedalo)
+		Apresa(sujeto == $minos, receptor == $icaro)
+		Esta(sujeto == $dedalo, lugar == $laberinto)
+		Esta(sujeto == $icaro, lugar == $laberinto)
+		Posee(sujeto == $dedalo, objeto == $cera)
+		Posee(sujeto == $dedalo, objeto == $plumas)
+	then
+		ObjetoNormal alas1 = new ObjetoNormal("AlasIcaro");
+		insert(alas1);
+		ObjetoNormal alas2 = new ObjetoNormal("AlasDedalo");
+		insert(alas2);
+		Domina volar1 = new Domina(alas1, $vuelo);
+		insert(volar1);
+		Domina volar2 = new Domina(alas2, $vuelo);
+		insert(volar2);
+		Posee posDedaloAlas = new Posee($dedalo, alas2);
+		insert(posDedaloAlas);
+		Posee posIcaroAlas = new Posee($icaro, alas1);
+		insert(posIcaroAlas);
+		System.out.println($dedalo.toString() + " ha creado " +
+			alas1.toString() + " y " + alas2.toString());
+		System.out.println(posDedaloAlas.toString());
+		System.out.println(posIcaroAlas.toString());
+end
+
+// ********************************************************************************************************************************************** //
+
+// ************************************************************** Reglas God Of War ********************************************************** //
+
+rule "Si un DiosMayor favorecia a un Ser, pero esta enojado o quiere matarlo, ya no lo favorece"
+	agenda-group "Generales"	
+	salience 100
+	
+	when
+		$dios: DiosMayor(!muerto)
+		$favorece: Favorece(sujeto == $dios, $mortal: receptor)
+		(
+			Enojado(sujeto == $dios, receptor == $mortal)
+			or
+			QuiereMatar(sujeto == $dios, receptor == $mortal)
+		)
+	then
+		delete($favorece);
+	
+end
+
+rule "Si Ares encomienda a un Heroe matar a alguien, Ares le da las Espadas del Caos"
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		$dios: DiosMayor(nombre == "Ares", !muerto)
+		$quiereMatarDios: QuiereMatar(sujeto == $dios)
+		$heroe: Heroe(!muerto)
+		Favorece(sujeto == $dios, receptor == $heroe)
+		$espadasCaos: ObjetoMitologico(nombre == "EspadasCaos")
+		$posesionDios: Posee(sujeto == $dios, objeto == $espadasCaos)
+		QuiereMatar(sujeto == $heroe, porque == $quiereMatarDios)
+	then
+		delete($posesionDios);
+		Posee poseeHeroe = new Posee($heroe, $espadasCaos);
+		insert(poseeHeroe);
+		System.out.println("Para que cumpla su mision, Ares le entrega a " +
+			$heroe.toString() + " las Espadas del Caos");
+	
+end
+
+rule "Si un Heroe esta en Atenas y el Minotauro esta vivo, el Heroe quiere matar al Minotauro"
+
+	agenda-group "Generales"
+	salience 100
+	
+	when
+		$heroe: Heroe(!muerto)
+		$atenas: Localizacion(nombre == "Atenas")
+		$minotauro: CriaturaMitologica(nombre == "Minotauro", !muerto)
+		not(QuiereMatar(sujeto == $heroe, receptor == $minotauro))
+		Esta(sujeto == $heroe, lugar == $atenas)
+	then
+		QuiereMatar quiereMatar = new QuiereMatar($heroe, $minotauro);
+		insert(quiereMatar);
+		System.out.println($heroe.toString() + " ha decidido matar al Minotauro");
+
+end
+
+rule "Un Ser que domine la capacidad Letal puede matar a todos los humanos que se encuentre"
+
+	salience 100
+	agenda-group "Generales"
+	
+	when
+		$humano: Humano(!muerto)
+		$ser: Ser(!muerto)
+		$letal: Capacidad(nombre == "Letal")
+		Domina(sujeto == $ser, capacidad == $letal)
+		Esta(sujeto == $ser, $lugar: lugar) and Esta(sujeto == $humano, lugar == $lugar)
+	then
+		PuedeMatar puedeMatar = new PuedeMatar($ser, $humano);
+		insert(puedeMatar);
+
+end
+
+rule "Aquel Heroe asesinado por Ares y que esta enojado con el revivira y le robara la Caja de Pandora" 
+
+    salience 10
+    agenda-group "Generales"
+
+    when
+        $heroe: Heroe(muerto)
+        $cronos: Titan(nombre == "Cronos", !muerto)
+        Esta(sujeto == $heroe, $lugar: lugar) and Esta(sujeto == $cronos, lugar == $lugar)
+        $diosMayor: DiosMayor(nombre == "Ares", !muerto)
+        Enojado(sujeto == $heroe, receptor == $diosMayor)
+        Enojado(sujeto == $diosMayor, receptor == $heroe)
+        $cajaPandora: ObjetoMitologico(nombre == "CajaPandora")
+        not Posee(objeto == $cajaPandora)
+        $mata: Mata(sujeto == $diosMayor, receptor == $heroe)
+    then
+        modify($heroe){setMuerto(false);}
+        delete($mata);
+        insert(new Posee($heroe, $cajaPandora));
+        insert(new Localiza($heroe, $diosMayor));
+        System.out.println("Los Titanes, deseando una venganza hacia los Dioses del Olimpo" +
+            ", decidieron darle una segunda oportunidad a " + $heroe.toString() + ", devolviéndolo a la vida");
+        System.out.println("En la espalda de Cronos, " + $heroe.toString() + " encontro un atisbo de esperanza "
+            + "en una caja que encontro en ese mismo lugar: la Caja de Pandora."
+            + " Con esto, " + $heroe.toString() + " estaba preparado para su venganza");
+
+end
+
+
+rule "Si Ares favorece a un Heroe Y Heroe tiene seres queridos, Ares manda al Heroe matarlos"
+
+	salience 1000
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$ares: DiosMayor(nombre == "Ares")
+		$favorAres: Favorece(sujeto == $ares, receptor == $heroe)
+		$seresQueridos: List(size > 0) from accumulate
+		(
+			$serQuerido: Ser(!muerto)
+			and
+			$relacion: Personal((sujeto == $heroe && receptor == $serQuerido && $relacion instanceof Padre) ||
+				(sujeto == $serQuerido && receptor == $heroe && $relacion instanceof Enamora)); 
+			collectList($serQuerido)
+		)
+		not QuiereMatar(sujeto in ($ares, $heroe), $seresQueridos contains receptor)
+	then	
+		for(Object serQuerido: $seresQueridos)
+			insert(new QuiereMatar($ares, (Ser)serQuerido));
+		System.out.println("El Dios de la Guerra, Ares, quiere poner a prueba a su siervo "
+			+ $heroe.toString() + " haciendo que, sin que este lo sepa, mate a su familia");
+
+end
+
+rule "Si Ares Favorece Heroe y el Heroe localiza a un Humano, el Heroe lo mata"
+	salience 5
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$ares: DiosMayor(nombre == "Ares")
+		$favorAres: Favorece(sujeto == $ares, receptor == $heroe)
+		$humano: Humano(!muerto)
+		Localiza(sujeto == $heroe, receptor == $humano)
+	then
+		Mata mataHeroeFamiliar = new Mata($heroe, $humano);
+		modify($humano){setMuerto(true);}
+		insert(mataHeroeFamiliar);
+		System.out.println(mataHeroeFamiliar.toLegible());
+		
+end
+
+rule "Si Ares favorece a un Heroe y todos los hijos y amados de Heroe han sido asesinados por el, el Heroe se enoja con Ares"
+	salience 5
+	agenda-group "Generales"
+
+	when
+		$heroe: Heroe()
+		$ares: DiosMayor(nombre == "Ares")
+		$favorAres: Favorece(sujeto == $ares, receptor == $heroe)
+		
+		$amoresMuertos: List(size > 0) from
+			accumulate(
+				Enamora($amado: sujeto, receptor == $heroe)
+				and
+				Mata(sujeto == $heroe, $amado == receptor)
+				;collectList($amado)
+			)
+		
+		$hijosMuertos: List(size > 0) from
+			accumulate(
+				Padre(sujeto == $heroe, $hijo:= receptor)
+				and
+				Mata(sujeto == $heroe, $hijo == receptor)
+				;collectList($hijo)
+			)
+	then
+		delete($favorAres);
+		Enojado enojoHeroeAres = new Enojado($heroe, $ares);
+		insert(enojoHeroeAres);
+		System.out.println("En consecuencia de las mentiras de " + $ares.toString() + ", " + $heroe.toString() + " ha matado a toda su familia");
+		System.out.println("Esto provocó que el enojo de " + $heroe.toString() + " recaiga sobre " + $ares.toString());
+end
+
+rule "Si un Heroe esta enfadado con un Dios Mayor que no es Atenea, el Heroe recibe el Favor de Atenea y el enfado del otro Dios"
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$dios: DiosMayor(nombre != "Atenea", !muerto)
+		$atenea: DiosMayor(nombre == "Atenea", !muerto)
+		$enojoHeroe: Enojado(sujeto == $heroe, receptor == $dios)
+		not Favorece(sujeto == $atenea, receptor == $heroe)
+	then
+		Favorece favoreceAteneaHeroe = new Favorece($atenea, $heroe);
+		insert(favoreceAteneaHeroe);
+		Enojado enojoDiosHeroe = new Enojado($dios, $heroe);
+		insert(enojoDiosHeroe);
+		System.out.println("El enojo de " + $heroe.toString() + " ha tornado el destino a su suerte, pues " + $atenea.toString()
+			+ " ha decidido bendecirlo con su favor. Sin embargo, esto conlleva que " + $dios.toString() + " querrá su venganza");
+	
+end
+
+rule "Si un Heroe tiene el favor de Atenea, recibe la localizacion de la Hidra y quiere matarla"
+
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$atenea: DiosMayor(nombre == "Atenea", !muerto)
+		Favorece(sujeto == $atenea, receptor == $heroe)
+		$ares: DiosMayor(nombre == "Ares", !muerto)
+		Enojado(sujeto == $heroe, receptor == $ares)
+		$hidra: CriaturaMitologica(nombre == "Hidra", !muerto)
+		not Localiza(sujeto == $heroe, receptor == $hidra)
+	then
+		Localiza localiza = new Localiza($heroe, $hidra);
+		insert(localiza);
+		QuiereMatar quiereMatar = new QuiereMatar($heroe, $hidra);
+		insert(quiereMatar);
+		System.out.println("Gracias al favor de Atenea, " + $heroe.toString() +
+			" consigue la localizacion de la Hidra, que será el proximo objetivo en su caceria...");
+		
+end
+
+rule "Si un Heroe quiere matar a la hidra, recibe el favor de Poseidon"
+
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$poseidon: DiosMayor(nombre == "Poseidon", !muerto)
+		$hidra: CriaturaMitologica(nombre == "Hidra", !muerto)
+		QuiereMatar(sujeto == $heroe, receptor == $hidra)
+		not Favorece(sujeto == $poseidon, receptor == $heroe)
+	then
+		Favorece favorece = new Favorece($poseidon, $heroe);
+		insert(favorece);
+		System.out.println("Llegó a los oídos de Poseidon, cuyos mares peligraban debido a la Hidra,"
+			+ " que " + $heroe.toString() + " queria matar a la criatura. Por ello, le otorgó su favor");
+		
+end
+
+rule "Si un Heroe tiene el favor de Atenea y ha matado a la hidra, recibe la localizacion de Cronos y quiere matarlo"
+
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$atenea: DiosMayor(nombre == "Atenea", !muerto)
+		Favorece(sujeto == $atenea, receptor == $heroe)
+		$ares: DiosMayor(nombre == "Ares", !muerto)
+		Enojado(sujeto == $heroe, receptor == $ares)
+		$hidra: CriaturaMitologica(nombre == "Hidra", muerto)
+		Mata(sujeto == $heroe, receptor == $hidra)
+		$cronos: Titan(nombre == "Cronos", !muerto)
+		not Localiza(sujeto == $heroe, receptor == $cronos)
+	then
+		Localiza localiza = new Localiza($heroe, $cronos);
+		insert(localiza);
+		QuiereMatar quiereMatar = new QuiereMatar($heroe, $cronos);
+		insert(quiereMatar);
+		System.out.println($heroe.toString() + " ha matado a la Hidra, demostrando así su valía." +
+			" Esto hace que Atenea, orgullosa del heroe, le de la localización del Titan Cronos");
+		
+end
+
+rule "Si el Heroe quiere matar a Cronos y lo localiza, va a su localizacion"
+
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$cronos: Titan(nombre == "Cronos", !muerto)
+		Esta(sujeto == $cronos, $lugar: lugar)
+		Localiza(sujeto == $heroe, receptor == $cronos)
+		$quiereMatar: QuiereMatar(sujeto == $heroe, receptor == $cronos)
+		not Apresa(sujeto == $cronos, receptor == $heroe)
+		not QuiereIr(sujeto == $heroe, lugar == $lugar)
+	then
+		QuiereIr quiereIr = new QuiereIr($heroe, $lugar, $quiereMatar);
+		insert(quiereIr);
+		
+end
+
+rule "Si el Heroe va a por Cronos, este lo apresa"
+
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$cronos: Titan(nombre == "Cronos", !muerto)
+		Esta(sujeto == $heroe, $lugar: lugar) and Esta(sujeto == $cronos, lugar == $lugar)
+		QuiereMatar(sujeto == $heroe, receptor == $cronos)
+		not Apresa(sujeto == $cronos, receptor == $heroe)
+	then
+		Apresa apresa = new Apresa($cronos, $heroe);
+		insert(apresa);
+		System.out.println("El Titan Cronos ha apresado a " + $heroe.toString());
+		
+end
+
+rule "Si un Dios esta enfadado con alguien apresado por Cronos, lo mata"
+	
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$heroe: Heroe(!muerto)
+		$cronos: Titan(nombre == "Cronos", !muerto)
+		Esta(sujeto == $heroe, $lugar: lugar) and Esta(sujeto == $cronos, lugar == $lugar)
+		$apresado: Apresa(sujeto == $cronos, receptor == $heroe)
+		$diosMayor: DiosMayor(!muerto)
+		Enojado(sujeto == $diosMayor, receptor == $heroe)
+		$cajaPandora: ObjetoMitologico(nombre == "CajaPandora")
+		not Posee(objeto == $cajaPandora)
+	then
+		delete($apresado);
+		modify($heroe){setMuerto(true);}
+		Mata mata = new Mata($diosMayor, $heroe);
+		insert(mata);
+		System.out.println($diosMayor.toString() + " aprovechó que " + $heroe.toString() +
+			" estaba indefenso en la prisión de Cronos para asesinarlo");
+
+end
+
+rule "Un heroe quiere ir a donde esta un Dios para matarlo"
+
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$ser: Ser(!muerto)
+		$dios: DiosMayor(!muerto)
+		Enojado(sujeto == $ser, receptor == $dios)
+		$matadioses: Capacidad(nombre == "Matadioses")
+		Domina(sujeto == $ser, capacidad == $matadioses)
+		Localiza(sujeto == $ser, receptor == $dios)
+		Esta(sujeto == $dios, $lugar: lugar)
+		not QuiereIr(sujeto == $ser, lugar == $lugar)
+	then
+		insert(new QuiereMatar($ser, $dios));
+		insert(new QuiereIr($ser, $lugar));
+
+end
+
+rule "Con la capacidad Matadioses, un heroe puede matar a un Dios"
+
+	salience 10
+	agenda-group "Generales"
+	
+	when
+		$ser: Ser(!muerto)
+		$dios: DiosMayor(!muerto)
+		$matadioses: Capacidad(nombre == "Matadioses")
+		Domina(sujeto == $ser, capacidad == $matadioses)
+		Esta(sujeto == $ser, $lugar: lugar) and Esta(sujeto == $dios, lugar == $lugar)
+	then
+		insert(new PuedeMatar($ser, $dios));
+		System.out.println($ser.toString() + ", en este momento, es capaz de matar a " +
+			$dios.toString() + " al dominar la capacidad Matadioses");
+
+end

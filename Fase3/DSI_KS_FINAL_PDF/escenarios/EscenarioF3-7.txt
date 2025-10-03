@@ -1,0 +1,23 @@
+OBJETIVO Perseo Posee CabezaCeto
+OBJETIVO Perseo Posee CabezaMinotauro
+OBJETIVO Perseo Posee CabezaMedusa
+
+Condiciones:
+Poseidon Enojado Casiopea
+Perseo QuiereLiberar Andromeda
+Teseo QuiereLiberar Andromeda
+Heracles QuiereLiberar Andromeda
+Minos QuiereObjeto CoronaCreta
+Poseidon Favorece Minos
+Atenea Favorece Perseo
+Hades Favorece Perseo
+Hermes Favorece Perseo
+Hefesto Favorece Perseo
+Heracles Localiza Perseo
+Perseo Localiza Heracles
+Heracles Localiza Teseo
+Teseo Localiza Heracles
+Perseo Localiza Teseo
+Teseo Localiza Perseo
+Perseo QuiereIr Atenas
+Heracles QuiereIr Atenas

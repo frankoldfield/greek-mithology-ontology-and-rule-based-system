@@ -1,0 +1,47 @@
+Para derrotar a Medusa, Perseo necesita la capacidad Reflectante
+Para derrotar a Medusa, Perseo necesita la capacidad Vuelo
+Para derrotar a Medusa, Perseo necesita la capacidad Invisibilidad
+Para derrotar a Medusa, Perseo necesita la capacidad Letal
+Al codiciar Perseo EscudoBronce, Atenea se lo entrega
+Hefesto ha pulido el Escudo de Bronce para Perseo, dandole asi la capacidad Reflectante y convirtiendolo en el Escudo Espejo
+Ante la necesidad de Perseo, que necesita la capacidad Invisibilidad, Hades le otorga CascoHades
+Ante la necesidad de Perseo, que necesita la capacidad Letal, Hefesto le otorga EspadaIndestructible
+Para conseguir la capacidad Vuelo, Perseo decide que sería buena idea robarle a Ninfas
+Perseo quiere localizar a Ninfas
+Por tener el favor de Atenea, Hades  y Hermes, Perseo ha localizado a Grayas
+Poseidon está enojado con Casiopea, por lo que Poseidon ha liberado a Ceto
+Poseidon está enojado con Casiopea, por lo que Ceto ha apresado a Andromeda
+Perseo se va a HogarGrayas porque Perseo quiere robarle a Grayas
+Perseo puede robarle a Grayas
+Perseo ha podido robarle a Grayas, consiguiendo así...
+	DienteGrayas
+	OjoGrayas
+Perseo le da a Grayas OjoGrayas y le es otorgada la ubicacion de Ninfas
+Grayas es consciente de que la manera de conseguir DienteGrayas es robando a Perseo, a no ser que este se lo de...
+Grayas quería robar a Perseo, pero, al no poder, decide que podría matarle
+Perseo se va a HogarNinfas porque Perseo quiere robarle a Ninfas
+Perseo puede robarle a Ninfas
+Perseo ha podido robarle a Ninfas, consiguiendo así...
+	SandaliasAladas
+	ZurronMagico
+Perseo está preparado para el combate con Medusa
+Ninfas es consciente de que la manera de conseguir ZurronMagico es robando a Perseo, a no ser que este se lo de...
+Ninfas quería robar a Perseo, pero, al no poder, decide que podría matarle
+Perseo se va a HogarMedusa porque Perseo quiere matar a Medusa
+Por haber matado a Medusa, Perseo consigue CabezaMedusa
+Una vez Perseo había derrotado a Medusa, vi, a lo lejos, a Andromeda apresada, de quien se enamoró
+Perseo quiere liberar a Andromeda
+Para liberar a Andromeda, Perseo decide matar a Ceto
+Perseo está preparado para el combate con Ceto
+Perseo se va a HogarCeto porque Perseo quiere matar a Ceto
+Al haber matado a Ceto, Perseo consigue su cabeza
+Al matar a Ceto, Perseo ha liberado a Andromeda
+
+ -------------------------
+|Objetivos del escenario 1|
+ -------------------------
+  |
+  |--> Se ha cumplido el objetivo: Perseo Libera Andromeda
+
+	Se han logrado 1 de 1 objetivos!! :)
+

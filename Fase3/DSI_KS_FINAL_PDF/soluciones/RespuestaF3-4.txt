@@ -1,0 +1,99 @@
+Para derrotar a Medusa, Perseo necesita la capacidad Reflectante
+Para derrotar a Medusa, Perseo necesita la capacidad Vuelo
+Para derrotar a Medusa, Perseo necesita la capacidad Invisibilidad
+Para derrotar a Medusa, Perseo necesita la capacidad Letal
+Ante la necesidad de Perseo, que necesita la capacidad Invisibilidad, Hades le otorga CascoHades
+Ante la necesidad de Perseo, que necesita la capacidad Letal, Hermes le otorga HozAcero
+Para conseguir la capacidad Contenedor, Perseo decide que sería buena idea robarle a Ninfas
+Perseo quiere localizar a Ninfas
+Para conseguir la capacidad Reflectante, Perseo decide que sería buena idea robarle a Ariadna
+Por tener el favor de Atenea, Hades  y Hermes, Perseo ha localizado a Grayas
+Minos es consciente de que la manera de conseguir CoronaCreta es robando a ReyCreta, a no ser que este se lo de...
+Minos quería robar a ReyCreta, pero, al no poder, decide que podría matarle
+Poseidon está enojado con Casiopea, por lo que Poseidon ha liberado a Kraken
+Poseidon está enojado con Casiopea, por lo que Kraken ha apresado a Andromeda
+Minos le pide ayuda a Poseidon para convertirse en el Rey de Creta
+Poseidon ofrece su ayuda a Minos para derrotar a ReyCreta
+Por haber matado a ReyCreta, Poseidon consigue CoronaCreta
+Al codiciar Minos CoronaCreta, Poseidon se lo entrega
+Poseidon le entrega a Minos un toro blanco para que este lo mate. Sin embargo, la belleza del toro hizo que Minos quisiera quedarse con el
+Ante el enojo de Poseidon al descubrir que Minos no cumplió con el sacrificio, hizo que Pasifae, esposa de Minos,se enamorase del Toro Blanco como venganza
+Poseidon está enojado con Minos y Minos ha domado a ToroCreta, por lo que ToroCreta está enamorado de Pasifae
+Del amor entre Pasifae y el Toro surgió una criatura, mitad hombre y mitad toro, grotesca y fruto del enojo de un Dios. A esta criatura se le conocio como Minotauro: el Toro de Minos
+Perseo ha decidido matar al Minotauro
+Cuando Minos vió a la aberrante criatura, decidió encomendarle a Dedalo, un famoso arquitecto, la construcción de un laberinto del que nadie pudiera salir, de forma que pudiera esconder ahí al monstruo
+Una vez construido el laberinto, Minos trasladó al Minotauro a este para dejar atrás su vergüenza
+Perseo quiere localizar a Minotauro
+Para matar al Minotauro, Perseo ha de viajar a la isla de Creta
+Perseo se va a HogarGrayas porque Perseo quiere robarle a Grayas
+Perseo puede robarle a Grayas
+Perseo ha podido robarle a Grayas, consiguiendo así...
+	DienteGrayas
+	OjoGrayas
+Perseo le da a Grayas OjoGrayas y le es otorgada la ubicacion de Ninfas
+Grayas es consciente de que la manera de conseguir DienteGrayas es robando a Perseo, a no ser que este se lo de...
+Grayas quería robar a Perseo, pero, al no poder, decide que podría matarle
+Perseo se va a Creta porque Perseo quiere robarle a Ariadna
+Perseo, usando la invisibilidad, espia a Ariadna, aprendiendo sus gustos. De esta forma, la princesa se enamoró de el
+Debido al enamoramiento de Ariadna por Perseo, esta le hace entrega de HiloAriadna
+Debido al enamoramiento de Ariadna por Perseo, esta le hace entrega de EspadaOro
+Perseo ha acudido al Rey Minos para poder enfrentarse al Minotauro, por lo que este le dice dónde debe ir para encontrarlo
+Perseo está preparado para el combate con Minotauro
+Perseo se va a HogarNinfas porque Perseo quiere robarle a Ninfas
+Perseo puede robarle a Ninfas
+Perseo ha podido robarle a Ninfas, consiguiendo así...
+	ZurronMagico
+Ninfas es consciente de que la manera de conseguir ZurronMagico es robando a Perseo, a no ser que este se lo de...
+Ninfas quería robar a Perseo, pero, al no poder, decide que podría matarle
+Perseo se va a LaberintoCreta porque Perseo quiere matar a Minotauro
+Perseo tiene lo necesario para salir del laberinto
+Al haber matado a Minotauro, Perseo consigue su cabeza
+Por haber matado a Minotauro, Perseo consigue CuernoMinotauro
+Perseo quiere salir del laberinto
+Perseo ha conseguido salir del laberinto
+Perseo ha vuelto a Creta
+Al haber escapado alguien del laberinto que prometieron inescapable a Minos, este se enoja con Icaro y Dedalo, haciendo que los encierren en su propia creación
+Minos ha encerrado a Dedalo en el laberinto
+Minos ha encerrado a Icaro en el laberinto
+Icaro quiere salir del laberinto
+Dedalo quiere salir del laberinto
+Dedalo encuentra en el laberinto CeraAbejas y PlumasAve
+Dedalo ha creado AlasIcaro y AlasDedalo
+Dedalo Posee AlasDedalo
+Icaro Posee AlasIcaro
+Icaro tiene lo necesario para salir del laberinto
+Dedalo tiene lo necesario para salir del laberinto
+Para conseguir la capacidad Vuelo, Perseo decide que sería buena idea robarle a Icaro
+Para conseguir la capacidad Vuelo, Perseo decide que sería buena idea robarle a Dedalo
+Icaro ha muerto al volar muy cerca del sol
+Perseo se va a LaberintoCreta porque Perseo quiere robarle a Dedalo
+Perseo tiene lo necesario para salir del laberinto
+Perseo ha podido robarle a Dedalo, consiguiendo así...
+	PlumasAve
+	CeraAbejas
+	AlasDedalo
+Perseo está preparado para el combate con Medusa
+Dedalo es consciente de que la manera de conseguir AlasDedalo es robando a Perseo, a no ser que este se lo de...
+Dedalo quería robar a Perseo, pero, al no poder, decide que podría matarle
+Perseo ha matado a Dedalo
+Perseo quiere salir del laberinto
+Perseo ha conseguido salir del laberinto
+Perseo ha vuelto a Creta
+Perseo se va a HogarMedusa porque Perseo quiere matar a Medusa
+Por haber matado a Medusa, Perseo consigue CabezaMedusa
+Una vez Perseo había derrotado a Medusa, vi, a lo lejos, a Andromeda apresada, de quien se enamoró
+Perseo quiere liberar a Andromeda
+Para liberar a Andromeda, Perseo decide matar a Kraken
+Perseo está preparado para el combate con Kraken
+Perseo se va a HogarKraken porque Perseo quiere matar a Kraken
+Al haber matado a Kraken, Perseo consigue su cabeza
+Al matar a Kraken, Perseo ha liberado a Andromeda
+
+ -------------------------
+|Objetivos del escenario 4|
+ -------------------------
+  |
+  |--> Se ha cumplido el objetivo: Perseo Libera Andromeda
+
+	Se han logrado 1 de 1 objetivos!! :)
+

@@ -1,0 +1,20 @@
+OBJETIVO Perseo Libera Andromeda
+
+Hechos a eliminar de la base de conocimiento:
+ELIMINAR Ninfas Posee SandaliasAladas
+ELIMINAR Poseidon Apresa Ceto
+ELIMINAR Teseo Esta Atenas
+
+Condiciones:
+Perseo Localiza Ariadna
+Poseidon Favorece Minos
+Poseidon Apresa Kraken
+Perseo Esta Atenas
+Minos QuiereObjeto CoronaCreta
+Poseidon Enojado Casiopea
+Atenea Favorece Perseo
+Hades Favorece Perseo
+Hermes Favorece Perseo
+Perseo Localiza Kraken
+Perseo QuiereCapacidad Contenedor
+Perseo QuiereMatar Medusa

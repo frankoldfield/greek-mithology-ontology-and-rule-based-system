@@ -1,0 +1,771 @@
+; Sun Nov 24 21:47:45 CET 2024
+; 
+;+ (version "3.4.8")
+;+ (build "Build 629")
+
+([KB_780341_Class16] of  CAPACIDADES
+
+	(Nombre "Contenedor"))
+
+([KB_780341_Class18] of  CAPACIDADES
+
+	(Nombre "Domar"))
+
+([KB_780341_Class19] of  CAPACIDADES
+
+	(Nombre "Imperdible"))
+
+([KB_780341_Class20] of  CAPACIDADES
+
+	(Nombre "Invisibilidad"))
+
+([KB_780341_Class21] of  CAPACIDADES
+
+	(Nombre "Letal"))
+
+([KB_780341_Class22] of  CAPACIDADES
+
+	(Nombre "Matadioses"))
+
+([KB_780341_Class23] of  CAPACIDADES
+
+	(Nombre "Petrificar"))
+
+([KB_780341_Class24] of  CAPACIDADES
+
+	(Nombre "Reflectante"))
+
+([KB_780341_Class25] of  CAPACIDADES
+
+	(Nombre "Velocidad"))
+
+([KB_780341_Class26] of  CAPACIDADES
+
+	(Nombre "Vuelo"))
+
+([KB_780341_Class27] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Bridas de Oro"))
+
+([KB_780341_Class28] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Cabeza de Medusa"))
+
+([KB_780341_Class29] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Caja de Pandora"))
+
+([KB_780341_Class30] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Casco de Hades"))
+
+([KB_780341_Class31] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Diente de Grayas"))
+
+([KB_780341_Class32] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Espada Indestructible"))
+
+([KB_780341_Class33] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Espadas del Caos"))
+
+([KB_780341_Class34] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Hoz de Acero"))
+
+([KB_780341_Class35] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Ira de Poseidón"))
+
+([KB_780341_Class36] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Ojo de Grayas"))
+
+([KB_780341_Class37] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Sandalias Aladas"))
+
+([KB_780341_Class38] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Zurrón Mágico"))
+
+([KB_780341_Class39] of  OBJETOS+NORMALES
+
+	(Nombre "Cera de Abeja"))
+
+([KB_780341_Class40] of  OBJETOS+NORMALES
+
+	(Nombre "Escudo de bronce"))
+
+([KB_780341_Class41] of  OBJETOS+NORMALES
+
+	(Nombre "Plumas de Ave"))
+
+([KB_780341_Class42] of  OBJETOS+NORMALES
+
+	(Nombre "Hilo de Ariadna"))
+
+([KB_780341_Class43] of  CRIATURAS+MITOL%C3%93GICAS
+
+	(Muerto FALSE)
+	(Nombre "Ceto")
+	(Tipo MARINA))
+
+([KB_780341_Class44] of  CRIATURAS+MITOL%C3%93GICAS
+
+	(Muerto FALSE)
+	(Nombre "Hidra")
+	(Tipo MARINA))
+
+([KB_780341_Class45] of  CRIATURAS+MITOL%C3%93GICAS
+
+	(Muerto FALSE)
+	(Nombre "Kraken")
+	(Tipo MARINA))
+
+([KB_780341_Class46] of  CRIATURAS+MITOL%C3%93GICAS
+
+	(Muerto FALSE)
+	(Nombre "Medusa")
+	(Tipo TERRESTRE))
+
+([KB_780341_Class47] of  CRIATURAS+NORMALES
+
+	(Muerto FALSE)
+	(Nombre "Toro de Creta")
+	(Tipo TERRESTRE))
+
+([KB_780341_Class48] of  DIOSES+MAYORES
+
+	(Muerto FALSE)
+	(Nombre "Ares"))
+
+([KB_780341_Class49] of  DIOSES+MAYORES
+
+	(Muerto FALSE)
+	(Nombre "Atenea"))
+
+([KB_780341_Class50] of  DIOSES+MAYORES
+
+	(Muerto FALSE)
+	(Nombre "Hades"))
+
+([KB_780341_Class51] of  DIOSES+MAYORES
+
+	(Muerto FALSE)
+	(Nombre "Hefestos"))
+
+([KB_780341_Class52] of  DIOSES+MAYORES
+
+	(Muerto FALSE)
+	(Nombre "Hermes"))
+
+([KB_780341_Class53] of  DIOSES+MAYORES
+
+	(Muerto FALSE)
+	(Nombre "Poseidón"))
+
+([KB_780341_Class54] of  DIOSES+MAYORES
+
+	(Muerto FALSE)
+	(Nombre "Zeus"))
+
+([KB_780341_Class55] of  DIOSES+MENORES
+
+	(Muerto FALSE)
+	(Nombre "Grayas"))
+
+([KB_780341_Class56] of  DIOSES+MENORES
+
+	(Muerto FALSE)
+	(Nombre "Ninfas"))
+
+([KB_780341_Class57] of  DIOSES+TITANES
+
+	(Muerto FALSE)
+	(Nombre "Cronos"))
+
+([KB_780341_Class58] of  H%C3%89ROES SEMIDIOSES
+
+	(Muerto FALSE)
+	(Nombre "Heracles")
+	(Muerto FALSE)
+	(Nombre "Heracles"))
+
+([KB_780341_Class59] of  H%C3%89ROES
+
+	(Muerto FALSE)
+	(Nombre "Teseo"))
+
+([KB_780341_Class60] of  H%C3%89ROES
+
+	(Muerto FALSE)
+	(Nombre "Kratos"))
+
+([KB_780341_Class61] of  SEMIDIOSES H%C3%89ROES
+
+	(Muerto FALSE)
+	(Nombre "Perseo")
+	(Muerto FALSE)
+	(Nombre "Perseo"))
+
+([KB_780341_Class62] of  HUMANOS
+
+	(Muerto FALSE)
+	(Nombre "Andrómeda"))
+
+([KB_780341_Class63] of  HUMANOS
+
+	(Muerto FALSE)
+	(Nombre "Ariadna"))
+
+([KB_780341_Class64] of  HUMANOS
+
+	(Muerto FALSE)
+	(Nombre "Calíope"))
+
+([KB_780341_Class65] of  HUMANOS
+
+	(Muerto FALSE)
+	(Nombre "Casiopea"))
+
+([KB_780341_Class66] of  HUMANOS
+
+	(Muerto FALSE)
+	(Nombre "Dédalo"))
+
+([KB_780341_Class67] of  HUMANOS
+
+	(Muerto FALSE)
+	(Nombre "Lisandra"))
+
+([KB_780341_Class69] of  HUMANOS
+
+	(Muerto FALSE)
+	(Nombre "Ícaro"))
+
+([OntologiaMitologiaGriegaDefinitva_Class0] of  APRESA
+
+	(Sujeto1 [KB_780341_Class53])
+	(Sujeto2 [KB_780341_Class43]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class46])
+	(Sujeto2 [KB_780341_Class24]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10002] of  %3APAL-CONSTRAINT
+
+	(%3APAL-DESCRIPTION "Si has sido matado, debes aparecer como muerto.")
+	(%3APAL-NAME "MatadoYMuerto")
+	(%3APAL-RANGE "(defrange ?mata :FRAME MATA)")
+	(%3APAL-STATEMENT "(forall ?mata\n        (= \"true\" (coerce-to-string (Muerto (Sujeto2 ?mata)))))\n)"))
+
+([OntologiaMitologiaGriegaDefinitva_Class10003] of  %3APAL-CONSTRAINT
+
+	(%3APAL-DESCRIPTION "Nadie que esté liberado puede estar atrapado.")
+	(%3APAL-NAME "NoApresadoyLiberado")
+	(%3APAL-RANGE "(defrange ?apresa :FRAME APRESA)\n(defrange ?libera :FRAME LIBERA)")
+	(%3APAL-STATEMENT "(forall ?libera\n        (forall ?apresa\n                (not(= (Sujeto2 ?libera) (Sujeto2 ?apresa)))\n        )\n) "))
+
+([OntologiaMitologiaGriegaDefinitva_Class10004] of  LIBERA
+
+	(Sujeto1 [KB_780341_Class50])
+	(Sujeto2 [KB_780341_Class43]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10006] of  %3APAL-CONSTRAINT
+
+	(%3APAL-DESCRIPTION "No se puede estar enamorado de alguien y al mismo tiempo estar enfadado con él.")
+	(%3APAL-NAME "NoEnamoradoYEnfadado")
+	(%3APAL-RANGE "(defrange ?enamora :FRAME ENAMORA)\n(defrange ?enojado :FRAME ENOJADO)")
+	(%3APAL-STATEMENT "(forall ?enamora\n        (forall ?enojado\n                    (not (and\n                        (= (Sujeto1 ?enamora) (Sujeto2 ?enojado))\n                        (= (Sujeto2 ?enamora) (Sujeto1 ?enojado))\n                    ))\n                )\n       )\n)\n"))
+
+([OntologiaMitologiaGriegaDefinitva_Class10007] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class38])
+	(Sujeto2 [KB_780341_Class16]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10008] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class27])
+	(Sujeto2 [KB_780341_Class18]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10009] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class42])
+	(Sujeto2 [KB_780341_Class19]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10010] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class30])
+	(Sujeto2 [KB_780341_Class20]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10011] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class32])
+	(Sujeto2 [KB_780341_Class21]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10012] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class33])
+	(Sujeto2 [KB_780341_Class21]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10013] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class34])
+	(Sujeto2 [KB_780341_Class21]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10015] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class29])
+	(Sujeto2 [KB_780341_Class22]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10016] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class28])
+	(Sujeto2 [KB_780341_Class23]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10017] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class35])
+	(Sujeto2 [KB_780341_Class25]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10018] of  DOMINA
+
+	(Sujeto1 [KB_780341_Class37])
+	(Sujeto2 [KB_780341_Class26]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10023] of  ENOJADO
+
+	(Sujeto1 [KB_780341_Class60])
+	(Sujeto2 [KB_780341_Class67]))
+
+([OntologiaMitologiaGriegaDefinitva_Class10025] of  FAVORECE
+
+	(Sujeto1 [KB_780341_Class54])
+	(Sujeto2 [KB_780341_Class61]))
+
+([OntologiaMitologiaGriegaDefinitva_Class11] of  POSEE
+
+	(Sujeto1 [KB_780341_Class46])
+	(Sujeto2 [KB_780341_Class28]))
+
+([OntologiaMitologiaGriegaDefinitva_Class12] of  DOMA
+
+	(Sujeto1 [KB_780341_Class53])
+	(Sujeto2 [KB_780341_Class47]))
+
+([OntologiaMitologiaGriegaDefinitva_Class13] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class47])
+	(Sujeto2 [KB_780341_Class21]))
+
+([OntologiaMitologiaGriegaDefinitva_Class14] of  POSEE
+
+	(Sujeto1 [KB_780341_Class49])
+	(Sujeto2 [KB_780341_Class40]))
+
+([OntologiaMitologiaGriegaDefinitva_Class15] of  POSEE
+
+	(Sujeto1 [KB_780341_Class48])
+	(Sujeto2 [KB_780341_Class33]))
+
+([OntologiaMitologiaGriegaDefinitva_Class16] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class49])
+	(Sujeto2 [KB_780341_Class55]))
+
+([OntologiaMitologiaGriegaDefinitva_Class17] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class50])
+	(Sujeto2 [KB_780341_Class55]))
+
+([OntologiaMitologiaGriegaDefinitva_Class18] of  POSEE
+
+	(Sujeto1 [KB_780341_Class50])
+	(Sujeto2 [KB_780341_Class30]))
+
+([OntologiaMitologiaGriegaDefinitva_Class19] of  POSEE
+
+	(Sujeto1 [KB_780341_Class51])
+	(Sujeto2 [KB_780341_Class32]))
+
+([OntologiaMitologiaGriegaDefinitva_Class2] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class43])
+	(Sujeto2 [KB_780341_Class23]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20] of  POSEE
+
+	(Sujeto1 [KB_780341_Class52])
+	(Sujeto2 [KB_780341_Class34]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20021] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class61])
+	(Sujeto2 [KB_780341_Class43]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20023] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class61])
+	(Sujeto2 [KB_780341_Class46]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20025] of  SEMIDIOSES
+
+	(Muerto FALSE)
+	(Nombre "Pasífae"))
+
+([OntologiaMitologiaGriegaDefinitva_Class20026] of  EST%C3%81
+
+	(Sujeto1 [KB_780341_Class66])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20027] of  LOCALIZACIONES
+
+	(Nombre "Creta"))
+
+([OntologiaMitologiaGriegaDefinitva_Class20028] of  LOCALIZACIONES
+
+	(Nombre "Atenas"))
+
+([OntologiaMitologiaGriegaDefinitva_Class20029] of  EST%C3%81
+
+	(Sujeto1 [KB_780341_Class69])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20030] of  EST%C3%81
+
+	(Sujeto1 [KB_780341_Class63])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20031] of  EST%C3%81
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class20035])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20032] of  EST%C3%81
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class20025])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20033] of  EST%C3%81
+
+	(Sujeto1 [KB_780341_Class47])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20034] of  EST%C3%81
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class26])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20035] of  HUMANOS
+
+	(Muerto FALSE)
+	(Nombre "Rey de Creta"))
+
+([OntologiaMitologiaGriegaDefinitva_Class20036] of  OBJETOS+NORMALES
+
+	(Nombre "Espada de Teseo"))
+
+([OntologiaMitologiaGriegaDefinitva_Class20037] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Espada de Oro"))
+
+([OntologiaMitologiaGriegaDefinitva_Class20038] of  OBJETOS+NORMALES
+
+	(Nombre "Corona de Creta"))
+
+([OntologiaMitologiaGriegaDefinitva_Class20039] of  DOMINA
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class20037])
+	(Sujeto2 [KB_780341_Class24]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20040] of  DOMINA
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class20036])
+	(Sujeto2 [KB_780341_Class21]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20041] of  POSEE
+
+	(Sujeto1 [KB_780341_Class63])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20037]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20042] of  POSEE
+
+	(Sujeto1 [KB_780341_Class59])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20036]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20043] of  POSEE
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class20035])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20038]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20045] of  OBJETOS+MITOL%C3%93GICOS
+
+	(Nombre "Anillo de Giges"))
+
+([OntologiaMitologiaGriegaDefinitva_Class20046] of  DOMINA
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class20045])
+	(Sujeto2 [KB_780341_Class20]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20047] of  POSEE
+
+	(Sujeto1 [KB_780341_Class59])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20045]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20048] of  CONOCE
+
+	(Sujeto1 [KB_780341_Class59])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20049] of  EST%C3%81
+
+	(Sujeto1 [KB_780341_Class59])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20028]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20050] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class60])
+	(Sujeto2 [KB_780341_Class64]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20051] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class60])
+	(Sujeto2 [KB_780341_Class67]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20052] of  NECESARIO+PARA+IR
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class20027])
+	(Sujeto2 [KB_780341_Class26]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20053] of  TIENE+INNATO
+
+	(Sujeto1 [KB_780341_Class58])
+	(Sujeto2 [KB_780341_Class21]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20054] of  QUIERE+CAPACIDAD
+
+	(Sujeto1 [KB_780341_Class61])
+	(Sujeto2 [KB_780341_Class16]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20055] of  QUIERE+IR
+
+	(Sujeto1 [KB_780341_Class61])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20056] of  QUIERE+LIBERAR
+
+	(Sujeto1 [KB_780341_Class45])
+	(Sujeto2 [KB_780341_Class65]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20057] of  QUIERE+LOCALIZAR
+
+	(Sujeto1 [KB_780341_Class57])
+	(Sujeto2 [KB_780341_Class53]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20058] of  QUIERE+MATAR
+
+	(Porqu%C3%A9 [OntologiaMitologiaGriegaDefinitva_Class20054])
+	(Sujeto1 [KB_780341_Class61])
+	(Sujeto2 [KB_780341_Class59]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20059] of  QUIERE+OBJETO
+
+	(Sujeto1 [KB_780341_Class65])
+	(Sujeto2 [KB_780341_Class30]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20060] of  QUIERE+ROBAR
+
+	(Sujeto1 [KB_780341_Class45])
+	(Sujeto2 [KB_780341_Class59]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20061] of  HA+ESTADO
+
+	(Sujeto1 [KB_780341_Class45])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20027]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20062] of  PUEDE+IR
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class26])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class20028]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20063] of  PUEDE+MATAR
+
+	(Sujeto1 [KB_780341_Class51])
+	(Sujeto2 [KB_780341_Class58]))
+
+([OntologiaMitologiaGriegaDefinitva_Class20064] of  PUEDE+ROBAR
+
+	(Sujeto1 [KB_780341_Class44])
+	(Sujeto2 [KB_780341_Class66]))
+
+([OntologiaMitologiaGriegaDefinitva_Class21] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class51])
+	(Sujeto2 [KB_780341_Class55]))
+
+([OntologiaMitologiaGriegaDefinitva_Class22] of  POSEE
+
+	(Sujeto1 [KB_780341_Class53])
+	(Sujeto2 [KB_780341_Class35]))
+
+([OntologiaMitologiaGriegaDefinitva_Class23] of  PADRE
+
+	(Sujeto1 [KB_780341_Class54])
+	(Sujeto2 [KB_780341_Class58]))
+
+([OntologiaMitologiaGriegaDefinitva_Class24] of  PADRE
+
+	(Sujeto1 [KB_780341_Class54])
+	(Sujeto2 [KB_780341_Class61]))
+
+([OntologiaMitologiaGriegaDefinitva_Class25] of  PADRE
+
+	(Sujeto1 [KB_780341_Class54])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class26]))
+
+([OntologiaMitologiaGriegaDefinitva_Class26] of  SEMIDIOSES
+
+	(Muerto FALSE)
+	(Nombre "Minos"))
+
+([OntologiaMitologiaGriegaDefinitva_Class27] of  FAVORECE
+
+	(Sujeto1 [KB_780341_Class54])
+	(Sujeto2 [KB_780341_Class58]))
+
+([OntologiaMitologiaGriegaDefinitva_Class28] of  FAVORECE
+
+	(Sujeto1 [KB_780341_Class54])
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class26]))
+
+([OntologiaMitologiaGriegaDefinitva_Class3] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class44])
+	(Sujeto2 [KB_780341_Class21]))
+
+([OntologiaMitologiaGriegaDefinitva_Class30] of  POSEE
+
+	(Sujeto1 [KB_780341_Class55])
+	(Sujeto2 [KB_780341_Class36]))
+
+([OntologiaMitologiaGriegaDefinitva_Class31] of  POSEE
+
+	(Sujeto1 [KB_780341_Class55])
+	(Sujeto2 [KB_780341_Class31]))
+
+([OntologiaMitologiaGriegaDefinitva_Class32] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class55])
+	(Sujeto2 [KB_780341_Class56]))
+
+([OntologiaMitologiaGriegaDefinitva_Class33] of  POSEE
+
+	(Sujeto1 [KB_780341_Class56])
+	(Sujeto2 [KB_780341_Class38]))
+
+([OntologiaMitologiaGriegaDefinitva_Class34] of  POSEE
+
+	(Sujeto1 [KB_780341_Class56])
+	(Sujeto2 [KB_780341_Class37]))
+
+([OntologiaMitologiaGriegaDefinitva_Class35] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class49])
+	(Sujeto2 [KB_780341_Class44]))
+
+([OntologiaMitologiaGriegaDefinitva_Class36] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class53])
+	(Sujeto2 [KB_780341_Class44]))
+
+([OntologiaMitologiaGriegaDefinitva_Class37] of  LOCALIZA
+
+	(Sujeto1 [KB_780341_Class49])
+	(Sujeto2 [KB_780341_Class57]))
+
+([OntologiaMitologiaGriegaDefinitva_Class38] of  ENAMORA
+
+	(Sujeto1 [KB_780341_Class60])
+	(Sujeto2 [KB_780341_Class67]))
+
+([OntologiaMitologiaGriegaDefinitva_Class39] of  ENAMORA
+
+	(Sujeto1 [KB_780341_Class67])
+	(Sujeto2 [KB_780341_Class60]))
+
+([OntologiaMitologiaGriegaDefinitva_Class4] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class44])
+	(Sujeto2 [KB_780341_Class25]))
+
+([OntologiaMitologiaGriegaDefinitva_Class40] of  PADRE
+
+	(Sujeto1 [KB_780341_Class65])
+	(Sujeto2 [KB_780341_Class62]))
+
+([OntologiaMitologiaGriegaDefinitva_Class41] of  PADRE
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class26])
+	(Sujeto2 [KB_780341_Class63]))
+
+([OntologiaMitologiaGriegaDefinitva_Class42] of  PADRE
+
+	(Sujeto1 [KB_780341_Class60])
+	(Sujeto2 [KB_780341_Class64]))
+
+([OntologiaMitologiaGriegaDefinitva_Class43] of  PADRE
+
+	(Sujeto1 [KB_780341_Class67])
+	(Sujeto2 [KB_780341_Class64]))
+
+([OntologiaMitologiaGriegaDefinitva_Class44] of  POSEE
+
+	(Sujeto1 [KB_780341_Class63])
+	(Sujeto2 [KB_780341_Class42]))
+
+([OntologiaMitologiaGriegaDefinitva_Class45] of  PADRE
+
+	(Sujeto1 [KB_780341_Class66])
+	(Sujeto2 [KB_780341_Class69]))
+
+([OntologiaMitologiaGriegaDefinitva_Class46] of  PADRE
+
+	(Sujeto1 [OntologiaMitologiaGriegaDefinitva_Class26]))
+
+([OntologiaMitologiaGriegaDefinitva_Class47] of  PADRE
+
+	(Sujeto2 [OntologiaMitologiaGriegaDefinitva_Class26]))
+
+([OntologiaMitologiaGriegaDefinitva_Class49] of  MATA
+
+	(Sujeto1 [KB_780341_Class55])
+	(Sujeto2 [KB_780341_Class56]))
+
+([OntologiaMitologiaGriegaDefinitva_Class5] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class45])
+	(Sujeto2 [KB_780341_Class23]))
+
+([OntologiaMitologiaGriegaDefinitva_Class6] of  APRESA
+
+	(Sujeto1 [KB_780341_Class53])
+	(Sujeto2 [KB_780341_Class45]))
+
+([OntologiaMitologiaGriegaDefinitva_Class7] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class46])
+	(Sujeto2 [KB_780341_Class21]))
+
+([OntologiaMitologiaGriegaDefinitva_Class8] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class46])
+	(Sujeto2 [KB_780341_Class26]))
+
+([OntologiaMitologiaGriegaDefinitva_Class9] of  D%C3%89BIL
+
+	(Sujeto1 [KB_780341_Class46])
+	(Sujeto2 [KB_780341_Class20]))
